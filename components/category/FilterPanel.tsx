@@ -108,7 +108,7 @@ export function FilterPanel({ facets, state }: { facets: FacetWithOptions[]; sta
             checked={state.inStock}
             onChange={() => go({ ...state, inStock: !state.inStock })}
           />
-          <span className="text-[15px]">In stock at St Marys</span>
+          <span className="text-[15px]">In stock now</span>
         </label>
       </fieldset>
     </div>

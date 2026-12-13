@@ -40,7 +40,7 @@ export function SiteFooter() {
         <div>
           <Logo variant="dark" />
           <address className="mt-5 text-sm not-italic leading-6">
-            Narvolt, a division of {site.legalName}
+            {site.fullName}
             <br />
             {site.address.join(', ')}
             <br />
@@ -72,7 +72,7 @@ export function SiteFooter() {
       <div className="border-t border-white/10">
         <div className="container-nv flex flex-wrap justify-between gap-2 py-5 text-xs">
           <p>
-            © {new Date().getFullYear()} {site.legalName}. Prices in AUD ex GST unless shown
+            © {new Date().getFullYear()} {site.fullName}. Prices in AUD ex GST unless shown
             otherwise.
           </p>
           <p>Brand names and part numbers belong to their manufacturers.</p>

@@ -14,7 +14,7 @@ export interface PriceBreak {
   price: Cents;
 }
 
-export type StockLocation = 'St Marys warehouse' | 'Supplier';
+export type StockLocation = 'Warehouse' | 'Supplier';
 
 export interface StockLevel {
   location: StockLocation;

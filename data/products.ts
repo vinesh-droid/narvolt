@@ -55,7 +55,7 @@ function make(s: Seed): Product {
   const cents = Math.round(s.price * 100);
   const specs: Spec[] = s.specs.map(([key, label, value, unit]) => ({ key, label, value, unit }));
   const stock: StockLevel[] = [
-    { location: 'St Marys warehouse', qty: s.stMarys },
+    { location: 'Warehouse', qty: s.stMarys },
     { location: 'Supplier', qty: s.supplier },
   ];
   return {

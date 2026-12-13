@@ -45,7 +45,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     title: `${category.name}`,
     description:
       category.intro ??
-      `Shop ${category.name.toLowerCase()} from leading brands. Prices ex GST, stock at St Marys NSW.`,
+      `Shop ${category.name.toLowerCase()} from leading brands. Prices ex GST, live warehouse stock.`,
     alternates: { canonical: categoryHref(category.slug) },
   };
 }

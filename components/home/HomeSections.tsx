@@ -41,14 +41,14 @@ const audiences = [
   {
     icon: Wrench,
     title: 'Maintenance engineers',
-    text: 'Search the exact manufacturer part number and see what is on the shelf at St Marys now.',
+    text: 'Search the exact manufacturer part number and see what is on our shelf right now.',
     href: '/search',
     cta: 'Find a replacement',
   },
   {
     icon: HardHat,
     title: 'Electrical contractors',
-    text: 'Order from site on your phone. Pick up from St Marys or have it sent to the job.',
+    text: 'Order from site on your phone. Pick up from our warehouse or have it sent to the job.',
     href: '/contact#delivery',
     cta: 'Delivery & pickup',
   },

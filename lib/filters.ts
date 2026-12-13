@@ -48,7 +48,7 @@ function matches(product: Product, state: FilterState, skipKey?: string): boolea
 }
 
 const stockQty = (p: Product) =>
-  p.stock.reduce((s, l) => s + (l.location === 'St Marys warehouse' ? l.qty : 0), 0);
+  p.stock.reduce((s, l) => s + (l.location === 'Warehouse' ? l.qty : 0), 0);
 
 export function applyFilters(products: Product[], state: FilterState): Product[] {
   const out = products.filter((p) => matches(p, state));

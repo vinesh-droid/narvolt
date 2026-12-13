@@ -15,8 +15,7 @@ export function Hero() {
           </h1>
           <p className="mt-5 max-w-[560px] text-lg leading-relaxed text-on-dark">
             Genuine protection, motor control, automation and panel-build parts from the brands you
-            specify. Search by manufacturer part number, check stock at St Marys and order on trade
-            terms.
+            specify. Search by manufacturer part number, check live stock and order on trade terms.
           </p>
           <SearchCombobox variant="hero" className="mt-8 max-w-[640px]" />
           <div className="mt-4 flex flex-wrap items-center gap-2">

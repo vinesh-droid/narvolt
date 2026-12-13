@@ -1,9 +1,11 @@
 /** Business details. Placeholders in [BRACKETS] must be filled in before launch. */
 export const site = {
   name: 'Narvolt',
-  tagline: 'Industrial supply',
-  legalName: 'Narayan Solutions Pty Ltd',
-  address: ['54–74 Dunheved Circuit', 'St Marys NSW 2760', 'Australia'],
+  fullName: 'Narvolt Electrical Supplies',
+  tagline: 'Electrical supplies',
+  /** Registered business name for invoices and the footer. */
+  legalName: '[COMPANY]',
+  address: ['[ADDRESS]'],
   phone: '[PHONE]',
   email: '[EMAIL]',
   abn: '[ABN]',

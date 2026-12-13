@@ -27,12 +27,12 @@ const mono = IBM_Plex_Mono({
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: 'Narvolt | Industrial electrical & automation supply',
+    default: 'Narvolt Electrical Supplies | Electrical & automation parts',
     template: '%s | Narvolt',
   },
   description:
-    'Genuine circuit protection, motor control, automation and panel-build parts. Search by manufacturer part number. Trade accounts on 30-day terms, dispatch from St Marys NSW.',
-  openGraph: { siteName: 'Narvolt', locale: 'en_AU', type: 'website' },
+    'Genuine circuit protection, motor control, automation and panel-build parts. Search by manufacturer part number. Trade accounts on 30-day terms, pickup or fast dispatch.',
+  openGraph: { siteName: 'Narvolt Electrical Supplies', locale: 'en_AU', type: 'website' },
   icons: { icon: '/favicon.svg' },
 };
 

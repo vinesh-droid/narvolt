@@ -24,7 +24,7 @@ export function PriceCard({ product }: { product: Product }) {
   const activeBreak = [...product.priceBreaks]
     .sort((a, z) => z.minQty - a.minQty)
     .find((b) => qty >= b.minQty)?.minQty;
-  const stMarys = stockAt(product, 'St Marys warehouse');
+  const stMarys = stockAt(product, 'Warehouse');
   const supplier = stockAt(product, 'Supplier');
 
   return (
@@ -71,7 +71,7 @@ export function PriceCard({ product }: { product: Product }) {
 
       <dl className="mt-4 space-y-2 rounded-ctl bg-paper p-3 text-sm">
         <div className="flex justify-between gap-3">
-          <dt>St Marys warehouse</dt>
+          <dt>Our warehouse</dt>
           <dd className={clsx('price font-semibold', stMarys > 0 ? 'text-ok' : 'text-steel')}>
             {stMarys > 0 ? `${stMarys} available` : 'None on hand'}
           </dd>
@@ -84,7 +84,7 @@ export function PriceCard({ product }: { product: Product }) {
         </div>
       </dl>
       <p className="mt-2 text-xs text-steel">
-        Order by {site.cutOff} for same-day dispatch of St Marys stock.
+        Order by {site.cutOff} for same-day dispatch of warehouse stock.
       </p>
 
       <div className="mt-5 flex flex-wrap items-center gap-3">
