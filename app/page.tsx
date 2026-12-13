@@ -1,7 +1,23 @@
+import { Hero } from '@/components/home/Hero';
+import {
+  AudienceCards,
+  BrandGrid,
+  ExplorerPromo,
+  GuideCards,
+  PopularProducts,
+  QuickOrderBand,
+} from '@/components/home/HomeSections';
+
 export default function Home() {
   return (
-    <div className="container-nv py-20">
-      <h1 className="text-4xl">Narvolt</h1>
-    </div>
+    <>
+      <Hero />
+      <AudienceCards />
+      <ExplorerPromo />
+      <PopularProducts />
+      <QuickOrderBand />
+      <BrandGrid />
+      <GuideCards />
+    </>
   );
 }
