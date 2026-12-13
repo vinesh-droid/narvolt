@@ -14,14 +14,14 @@ const display = Space_Grotesk({
   subsets: ['latin'],
   weight: ['600', '700'],
   variable: '--font-display',
-  display: 'swap',
+  display: 'optional',
 });
-const sans = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'swap' });
+const sans = Inter({ subsets: ['latin'], variable: '--font-sans', display: 'optional' });
 const mono = IBM_Plex_Mono({
   subsets: ['latin'],
   weight: ['500'],
   variable: '--font-mono',
-  display: 'swap',
+  display: 'optional',
 });
 
 export const metadata: Metadata = {

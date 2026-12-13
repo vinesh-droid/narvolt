@@ -179,12 +179,12 @@ function PanelView({ panel }: { panel: Panel }) {
       <div className="space-y-4">
         <div className="card p-5" aria-live="polite">
           <p className="eyebrow">{part.cat}</p>
-          <h3 className="mt-1 text-2xl tracking-[-0.5px]">
+          <h2 className="mt-1 text-2xl tracking-[-0.5px]">
             <span className="mr-2 font-mono text-base text-steel">
               {String(selected + 1).padStart(2, '0')}
             </span>
             {part.label}
-          </h3>
+          </h2>
           <p className="mt-2 text-steel">{part.desc}</p>
           <Link
             href={categoryHref(part.categorySlug)}

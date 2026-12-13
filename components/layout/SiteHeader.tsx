@@ -32,7 +32,7 @@ export function SiteHeader() {
             { label: 'Contact', href: '/contact' },
           ]}
         />
-        <Link href="/" aria-label="Narvolt home" className="shrink-0 rounded-ctl">
+        <Link href="/" aria-label="narvolt electrical, home" className="shrink-0 rounded-ctl">
           <Logo variant="dark" />
         </Link>
         <nav aria-label="Main" className="ml-4 hidden items-center lg:flex">
