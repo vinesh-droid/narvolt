@@ -94,6 +94,7 @@ adds GST at 10%.
 
 - [ ] Replace sample products and set `verified: true` on checked parts
 - [ ] Fill every `[PLACEHOLDER]` (search the code for `[`)
+- [ ] Let search engines list the site: set `NEXT_PUBLIC_ALLOW_INDEXING=true` (hidden until then)
 - [ ] Set `NEXT_PUBLIC_SITE_URL` to the live domain (used in the sitemap, canonical URLs and OG images)
 - [ ] Connect real order, account and payment services
 - [ ] Add manufacturer images and datasheet links

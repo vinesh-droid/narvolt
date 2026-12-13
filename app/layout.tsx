@@ -8,7 +8,7 @@ import { SiteFooter } from '@/components/layout/SiteFooter';
 import { SampleDataNote } from '@/components/layout/SampleDataNote';
 import { LiveRegion } from '@/components/layout/LiveRegion';
 import { MiniCartDrawer } from '@/components/cart/MiniCartDrawer';
-import { site } from '@/lib/site';
+import { allowIndexing, site } from '@/lib/site';
 
 const display = Space_Grotesk({
   subsets: ['latin'],
@@ -34,6 +34,8 @@ export const metadata: Metadata = {
     'Genuine circuit protection, motor control, automation and panel-build parts. Search by manufacturer part number. Trade accounts on 30-day terms, pickup or fast dispatch.',
   openGraph: { siteName: 'Narvolt Electrical', locale: 'en_AU', type: 'website' },
   icons: { icon: '/favicon.svg' },
+  // Hidden from search engines until launch (see allowIndexing in lib/site.ts).
+  robots: allowIndexing ? undefined : { index: false, follow: false },
 };
 
 export const viewport: Viewport = { themeColor: '#0B1220' };
