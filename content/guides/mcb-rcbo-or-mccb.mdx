@@ -1,0 +1,86 @@
+Three devices do most of the protection work in a low-voltage board. They overlap, so it helps to start from what you are protecting and the fault level at the point of installation.
+
+## The short answer
+
+<GuideTable
+  head={['Device', 'Protects against', 'Typical rating', 'Typical use']}
+  rows={[
+    [
+      'MCB',
+      'Overload and short circuit',
+      'Up to 63 A (some to 125 A), 6–10 kA',
+      'Final sub-circuits, control circuits',
+    ],
+    [
+      'RCBO',
+      'Overload, short circuit and earth leakage',
+      'Up to 40 A, 30 mA',
+      'Final sub-circuits that need personal protection',
+    ],
+    [
+      'MCCB',
+      'Overload and short circuit, often adjustable',
+      '16 A to 1600 A, 25–100 kA+',
+      'Main switches, sub-main feeders, large motors',
+    ],
+  ]}
+/>
+
+## MCBs and trip curves
+
+An MCB has a thermal element for overload and a magnetic element for short circuit. The **trip curve** sets how much current makes the magnetic element trip instantly, as a multiple of the rated current (In).
+
+<GuideTable
+  head={['Curve', 'Instant trip at', 'Choose it for']}
+  rows={[
+    ['B', '3–5 × In', 'Resistive loads, lighting, long cable runs where fault current is low'],
+    ['C', '5–10 × In', 'General circuits, small motors, LED drivers and power supplies'],
+    ['D', '10–20 × In', 'Transformers, motors and other loads with high inrush current'],
+  ]}
+/>
+
+If a C-curve breaker trips when a load switches on, a D curve may solve it, but first check that the circuit will still trip fast enough under fault at the far end of the cable.
+
+## When to use an RCBO
+
+An RCBO adds residual-current (earth-leakage) protection to an MCB. It trips when current leaving on the active does not come back on the neutral, which usually means current is flowing to earth, possibly through a person.
+
+- **30 mA** sensitivity is the standard for additional protection of people.
+- One RCBO per circuit means a fault trips only that circuit, not a whole group behind a shared RCD.
+
+### RCD types
+
+<GuideTable
+  head={['Type', 'Detects']}
+  rows={[
+    ['AC', 'Sinusoidal AC residual current only'],
+    ['A', 'AC plus pulsating DC'],
+    ['F', 'As type A, plus mixed frequencies from single-phase drives'],
+    ['B', 'All of the above plus smooth DC'],
+  ]}
+/>
+
+<Callout title="Drives and EV chargers">
+  Variable speed drives and EV chargers can produce smooth DC fault current that blinds type AC and
+  type A devices. Use **type B** unless the equipment maker states that a type A device is
+  acceptable (for example where the charger has its own 6 mA DC detection).
+</Callout>
+
+## When you need an MCCB
+
+Choose a moulded-case circuit breaker when the current is above what an MCB handles, when you need adjustable long-time and short-time settings to coordinate with downstream devices, or when the prospective fault current is higher than an MCB's rating. MCCBs also take accessories such as shunt trips, undervoltage releases, auxiliary contacts and motor operators.
+
+## Check the breaking capacity
+
+Every breaker has a rated breaking capacity in kA (Icn for MCBs, Icu and Ics for MCCBs). It must be at least the **prospective fault current** at the point where the breaker is installed. Fault current is highest near the transformer and falls with cable length. Where an upstream device is rated for it, manufacturers publish cascading (back-up) tables that let a lower-rated breaker be used downstream.
+
+## Shop
+
+- [MCBs](/c/circuit-protection/mcb)
+- [RCBOs & RCDs](/c/circuit-protection/rcbo-rcd)
+- [MCCBs](/c/circuit-protection/mccb)
+
+<Callout title="Important">
+  This guide is general information only. Design and install to AS/NZS 3000 (the Wiring Rules) and
+  the manufacturer's data, and have the work done by a licensed electrician.
+</Callout>

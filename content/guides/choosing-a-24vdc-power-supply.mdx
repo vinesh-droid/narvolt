@@ -1,0 +1,27 @@
+Most control panels run on 24 V DC. A supply that is too small causes nuisance resets; one that is far too large wastes space and money.
+
+## Add up the load
+
+List everything on the 24 V rail and add the currents:
+
+- PLC CPU and I/O modules
+- Sensors and their outputs
+- Relay and contactor coils
+- HMI, network switch and other devices
+
+Then add **20–30% headroom** for future additions and so the supply is not running at its limit.
+
+## Check inrush and peak loads
+
+Contactor coils and capacitive loads draw a large current for a few milliseconds. Many DIN-rail supplies have a short boost or peak rating to handle this. Check it against the coils that pull in at the same time.
+
+## Ride-through and redundancy
+
+If the controller must keep running through mains dips or shut down cleanly, add a buffer or **DC UPS** module. For critical systems, use two supplies with a redundancy module.
+
+[Shop power supplies](/c/panel-build/power-supplies)
+
+<Callout title="Important">
+  General information only. Follow the manufacturer's data for derating with temperature and
+  mounting position.
+</Callout>

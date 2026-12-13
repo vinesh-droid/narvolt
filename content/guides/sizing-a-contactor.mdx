@@ -1,0 +1,26 @@
+A contactor switches a motor on and off. Size it for the motor's duty, not just its full-load current.
+
+## Use the AC-3 rating
+
+Contactors carry several ratings. **AC-3** covers the normal duty for squirrel-cage motors: starting, and switching off while running. Pick a contactor whose AC-3 current (or kW at your voltage) is at least the motor's full-load current.
+
+<GuideTable
+  head={['Duty category', 'Meaning', 'What to do']}
+  rows={[
+    ['AC-1', 'Resistive or near-resistive loads', 'Heaters: use the AC-1 rating'],
+    ['AC-3', 'Start and stop running motors', 'Most motor applications'],
+    ['AC-4', 'Inching, plugging, reversing', 'Derate the contactor, often by one or two sizes'],
+  ]}
+/>
+
+## Match the coil voltage
+
+The coil voltage must match the control circuit, for example 24 V DC from a PLC supply or 230 V AC from the mains. A wrong coil is the most common ordering mistake, so check the suffix of the part number.
+
+## Pair it with protection
+
+A direct-on-line starter needs short-circuit and overload protection as well. A [motor protection breaker](/c/motor-control/mpcb) does both and pairs with a [contactor](/c/motor-control/contactors) to make a compact starter.
+
+<Callout title="Important">
+  General information only. Follow the manufacturer's coordination tables and AS/NZS 3000.
+</Callout>
