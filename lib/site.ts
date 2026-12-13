@@ -1,8 +1,8 @@
 /** Business details. Placeholders in [BRACKETS] must be filled in before launch. */
 export const site = {
   name: 'Narvolt',
-  fullName: 'Narvolt Electrical Supplies',
-  tagline: 'Electrical supplies',
+  fullName: 'Narvolt Electrical',
+  tagline: 'Electrical',
   /** Registered business name for invoices and the footer. */
   legalName: '[COMPANY]',
   address: ['[ADDRESS]'],

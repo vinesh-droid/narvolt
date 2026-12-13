@@ -44,7 +44,7 @@ export function Logo({ variant = 'dark', tagline = true, className }: LogoProps)
               variant === 'dark' ? 'text-on-dark' : 'text-steel',
             )}
           >
-            ELECTRICAL SUPPLIES
+            ELECTRICAL
           </span>
         )}
       </span>

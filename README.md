@@ -1,6 +1,6 @@
 # Narvolt
 
-B2B store for Narvolt Electrical Supplies. Full setup notes are added in the final step.
+B2B store for Narvolt Electrical. Full setup notes are added in the final step.
 
 ```bash
 npm install
