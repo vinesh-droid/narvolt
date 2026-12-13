@@ -1,0 +1,65 @@
+/* Narvolt design tokens — the single place to change colours, radii, spacing and motion.
+   tailwind.config.ts maps these variables to Tailwind class names. */
+:root {
+  /* Colour */
+  --c-ink: #0b1220; /* dark surfaces, primary text */
+  --c-ink-deep: #05080f; /* utility bar, footer */
+  --c-signal: #ffb020; /* primary buttons and accents ONLY */
+  --c-paper: #f7f8fa; /* page background */
+  --c-card: #ffffff;
+  --c-line: #e2e8f0;
+  --c-steel: #475569; /* secondary text */
+  --c-on-dark: #cbd5e1; /* text on dark */
+  --c-eyebrow: #b45309; /* eyebrows, link hover */
+  --c-row-hover: #fffbeb;
+
+  /* RGB channels of the colours above, so Tailwind opacity classes work (e.g. bg-ink/5). Keep in sync. */
+  --c-ink-rgb: 11 18 32;
+  --c-steel-rgb: 71 85 105;
+  --c-line-rgb: 226 232 240;
+  --c-signal-rgb: 255 176 32;
+
+  /* Status pills */
+  --c-ok-fg: #166534;
+  --c-ok-bg: #dcfce7;
+  --c-lead-fg: #92400e;
+  --c-lead-bg: #fef3c7;
+  --c-order-fg: #475569;
+  --c-order-bg: #f1f5f9;
+  --c-err-fg: #991b1b;
+  --c-err-bg: #fee2e2;
+
+  /* Shape and layout */
+  --r-card: 14px;
+  --r-ctl: 10px;
+  --r-pill: 999px;
+  --r-panel: 20px;
+  --max-w: 1320px;
+  --gutter: 24px;
+  --tap: 44px;
+
+  /* Motion */
+  --d-fast: 130ms;
+  --d-base: 200ms;
+  --d-slow: 310ms;
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --shadow-lift: 0 12px 28px rgba(11, 18, 32, 0.1);
+  --lift: -3px;
+  --scrim: rgba(11, 18, 32, 0.45);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --d-fast: 0ms;
+    --d-base: 0ms;
+    --d-slow: 0ms;
+    --lift: 0px;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
