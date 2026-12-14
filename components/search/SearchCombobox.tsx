@@ -23,7 +23,7 @@ export function SearchCombobox({
   className,
   defaultValue = '',
 }: {
-  variant?: 'hero' | 'compact';
+  variant?: 'hero' | 'compact' | 'header';
   className?: string;
   defaultValue?: string;
 }) {
@@ -129,7 +129,11 @@ export function SearchCombobox({
           }
           className={clsx(
             'w-full rounded-ctl bg-white text-ink placeholder:text-steel',
-            compact ? 'min-h-[40px] pl-9 pr-3 text-sm' : 'min-h-[60px] pl-5 pr-32 text-lg',
+            compact
+              ? 'min-h-[40px] pl-9 pr-3 text-sm'
+              : variant === 'header'
+                ? 'min-h-[48px] border-2 border-brand pl-4 pr-28 text-[15px]'
+                : 'min-h-[60px] pl-5 pr-32 text-lg',
           )}
         />
         {compact ? (
@@ -141,7 +145,12 @@ export function SearchCombobox({
         ) : (
           <button
             type="submit"
-            className="absolute bottom-2 right-2 top-2 rounded-ctl bg-signal px-5 font-semibold text-ink transition duration-fast hover:brightness-110 active:scale-[0.98]"
+            className={clsx(
+              'absolute rounded-ctl px-5 font-semibold transition duration-fast active:scale-[0.98]',
+              variant === 'header'
+                ? 'bottom-1 right-1 top-1 bg-brand text-white hover:bg-brand-dark'
+                : 'bottom-2 right-2 top-2 bg-signal text-ink hover:brightness-110',
+            )}
           >
             Search
           </button>

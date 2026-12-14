@@ -1,22 +1,22 @@
 import { Hero } from '@/components/home/Hero';
 import {
-  AudienceCards,
   BrandGrid,
-  ExplorerPromo,
   GuideCards,
   PopularProducts,
+  PromiseStrip,
   QuickOrderBand,
+  ShopByCategory,
 } from '@/components/home/HomeSections';
 
 export default function Home() {
   return (
     <>
       <Hero />
-      <AudienceCards />
-      <ExplorerPromo />
+      <PromiseStrip />
       <PopularProducts />
-      <QuickOrderBand />
+      <ShopByCategory />
       <BrandGrid />
+      <QuickOrderBand />
       <GuideCards />
     </>
   );

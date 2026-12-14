@@ -19,7 +19,7 @@ export function MobileNav({
       <button
         type="button"
         onClick={() => setOpen(true)}
-        className="flex min-h-tap min-w-tap items-center justify-center rounded-ctl text-white hover:bg-white/10 lg:hidden"
+        className="flex min-h-tap min-w-tap items-center justify-center rounded-ctl text-ink hover:bg-brand-soft lg:hidden"
         aria-label="Open menu"
       >
         <Menu size={22} aria-hidden="true" />

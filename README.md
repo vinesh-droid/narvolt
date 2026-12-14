@@ -41,8 +41,8 @@ The browser test needs Playwright's Chromium once: `npx playwright install chrom
 
 ```
 app/            One folder per page (URL). app/p/[slug] = /p/abb-s201-c16
-components/     Reusable pieces: layout, product, category, search, checkout, explorer…
-data/           Seed catalogue: products, categories, brands, panels (explorer), account (demo)
+components/     Reusable pieces: layout, product, category, search, checkout…
+data/           Seed catalogue: products, categories, brands, account (demo)
 content/guides/ Selection guides written in MDX (Markdown + components)
 lib/            Logic: catalog access, search, pricing, GST, BOM parsing, ABN check, filters
 store/          Cart, quote list and quick-order state (saved in the browser)
@@ -65,7 +65,6 @@ Fonts (Space Grotesk, Inter, IBM Plex Mono) are set in `app/layout.tsx`. The log
 
 - Phone, email, address, ABN, hours, cut-off: `lib/site.ts`
 - Products: `data/products.ts`. Categories and filters: `data/categories.ts`. Brands: `data/brands.ts`
-- Explorer panels: `data/panels.ts` (positions on a 760×560 stage; explode offsets are calculated)
 - Guides: add an `.mdx` file in `content/guides/` and an entry in `lib/guides.ts`
 - Product photos: add image paths to a product's `images` array; until then labelled placeholders show
 

@@ -27,7 +27,7 @@
     @apply mx-auto w-full max-w-content px-4 sm:px-gutter;
   }
   .eyebrow {
-    @apply font-mono text-xs font-medium uppercase tracking-[1px] text-eyebrow;
+    @apply font-mono text-xs font-medium uppercase tracking-[1px] text-brand;
   }
   .card {
     @apply rounded-card border border-line bg-card;
@@ -36,10 +36,10 @@
     @apply transition duration-base ease-out hover:shadow-lift;
   }
   .card-lift:hover {
-    transform: translateY(var(--lift));
+    border-color: rgb(var(--c-brand-rgb) / 0.35);
   }
   .link {
-    @apply font-medium text-ink underline decoration-line underline-offset-4 hover:text-eyebrow hover:decoration-eyebrow;
+    @apply font-medium text-brand underline decoration-brand/30 underline-offset-4 hover:decoration-brand;
   }
   .price {
     font-variant-numeric: tabular-nums;

@@ -4,7 +4,8 @@ import { useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
 import type { Product } from '@/types/catalog';
-import { PartNo, PhotoSlot, Price } from '@/components/ui/bits';
+import { PartNo, Price } from '@/components/ui/bits';
+import { ProductImage } from '@/components/product/ProductImage';
 import { StockPill } from '@/components/ui/StockPill';
 import { AddToCartButton } from '@/components/cart/AddToCartButton';
 import { Button } from '@/components/ui/Button';
@@ -114,7 +115,11 @@ export function ResultsTable({ products, columns, brandNames }: Props) {
               >
                 <td className="min-w-[320px] px-4 py-3">
                   <div className="flex items-center gap-3">
-                    <PhotoSlot label="Photo" className="h-14 w-14 shrink-0 !text-[9px]" />
+                    <ProductImage
+                      product={p}
+                      iconSize={24}
+                      className="h-14 w-14 shrink-0 rounded-ctl"
+                    />
                     <div className="min-w-0">
                       <Link
                         href={`/p/${p.slug}`}

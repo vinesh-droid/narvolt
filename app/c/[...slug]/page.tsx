@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import clsx from 'clsx';
 import { X } from 'lucide-react';
+import { ProductCard } from '@/components/product/ProductCard';
+import { categoryIcon } from '@/lib/category-icons';
 import { Breadcrumbs, breadcrumbJsonLd, type Crumb } from '@/components/layout/Breadcrumbs';
 import { FilterPanel, SortSelect, type FacetWithOptions } from '@/components/category/FilterPanel';
 import { ResultsTable } from '@/components/category/ResultsTable';
@@ -54,6 +57,8 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   const category = await load(params);
   const sp = await searchParams;
   const state = parseFilters(sp, category);
+  const listView = sp.view === 'list';
+  const withView = (href: string) => href + (href.includes('?') ? '&' : '?') + 'view=list';
   const all = productsInCategory(category.slug);
   const results = applyFilters(all, state);
   const parent = category.parentSlug ? getCategory(category.parentSlug) : undefined;
@@ -122,17 +127,26 @@ export default async function CategoryPage({ params, searchParams }: Props) {
       )}
 
       {children.length > 0 && (
-        <ul className="mt-5 flex flex-wrap gap-2">
-          {children.map((c) => (
-            <li key={c.slug}>
-              <Link
-                href={categoryHref(c.slug)}
-                className="inline-flex min-h-[40px] items-center rounded-full border border-line bg-white px-4 text-sm font-semibold hover:border-ink"
-              >
-                {c.name}
-              </Link>
-            </li>
-          ))}
+        <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
+          {children.map((c) => {
+            const Icon = categoryIcon(c.slug);
+            return (
+              <li key={c.slug}>
+                <Link
+                  href={categoryHref(c.slug)}
+                  className="card group flex h-full flex-col items-center bg-white p-4 text-center transition duration-fast hover:border-brand hover:shadow-lift"
+                >
+                  <span className="flex h-14 w-14 items-center justify-center rounded-full bg-brand-soft text-brand group-hover:bg-brand group-hover:text-white">
+                    <Icon size={26} strokeWidth={1.6} aria-hidden="true" />
+                  </span>
+                  <span className="mt-2 text-[14px] font-semibold leading-snug">{c.name}</span>
+                  <span className="mt-auto pt-1.5 text-[12px] font-bold uppercase tracking-wide text-brand">
+                    Shop now
+                  </span>
+                </Link>
+              </li>
+            );
+          })}
         </ul>
       )}
 
@@ -163,7 +177,33 @@ export default async function CategoryPage({ params, searchParams }: Props) {
             >
               {results.length} {results.length === 1 ? 'product' : 'products'}
             </h2>
-            <SortSelect state={state} options={sortOptions} />
+            <div className="flex items-center gap-3">
+              <div className="flex overflow-hidden rounded-ctl border border-line bg-white text-sm font-semibold">
+                <Link
+                  href={categoryHref(category.slug) + toQuery(state)}
+                  scroll={false}
+                  aria-current={!listView ? 'true' : undefined}
+                  className={clsx(
+                    'px-3 py-2',
+                    !listView ? 'bg-brand text-white' : 'hover:text-brand',
+                  )}
+                >
+                  Grid
+                </Link>
+                <Link
+                  href={withView(categoryHref(category.slug) + toQuery(state))}
+                  scroll={false}
+                  aria-current={listView ? 'true' : undefined}
+                  className={clsx(
+                    'px-3 py-2',
+                    listView ? 'bg-brand text-white' : 'hover:text-brand',
+                  )}
+                >
+                  List
+                </Link>
+              </div>
+              <SortSelect state={state} options={sortOptions} />
+            </div>
           </div>
           {applied.length > 0 && (
             <ul className="mb-4 flex flex-wrap items-center gap-2" aria-label="Applied filters">
@@ -188,7 +228,15 @@ export default async function CategoryPage({ params, searchParams }: Props) {
             </ul>
           )}
           {results.length > 0 ? (
-            <ResultsTable products={results} columns={columns} brandNames={brandNames} />
+            listView ? (
+              <ResultsTable products={results} columns={columns} brandNames={brandNames} />
+            ) : (
+              <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 xl:grid-cols-4">
+                {results.map((p) => (
+                  <ProductCard key={p.id} product={p} />
+                ))}
+              </div>
+            )
           ) : (
             <div className="card p-10 text-center">
               <p className="font-semibold">No products match these filters.</p>

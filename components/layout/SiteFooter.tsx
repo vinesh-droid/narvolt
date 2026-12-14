@@ -19,7 +19,6 @@ const columns = [
       { label: 'Open a trade account', href: '/trade-account' },
       { label: 'My account', href: '/account' },
       { label: 'Quick order & BOM upload', href: '/quick-order' },
-      { label: 'Explore a panel', href: '/explore' },
     ],
   },
   {
