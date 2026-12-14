@@ -68,6 +68,39 @@ CATEGORY = {
     'Signal towers & beacons': 'signal-towers',
     'Tools': 'tools',
     'Consumables': 'consumables',
+    'Fixings & hand tools': 'fixings-hand-tools',
+    # Contractor ranges
+    'Power points': 'power-points',
+    'Switches & dimmers': 'switches-dimmers',
+    'Weatherproof': 'weatherproof',
+    'Downlights': 'downlights',
+    'Battens & highbays': 'battens-highbays',
+    'Floodlights & outdoor': 'floodlights-outdoor',
+    'Exit & emergency': 'exit-emergency',
+    'Ceiling & wall lights': 'ceiling-wall-lights',
+    'Sensors & PE cells': 'lighting-sensors',
+    'Strip lights & drivers': 'strip-lights',
+    'Lamps & globes': 'lamps-globes',
+    'TPS & building wire': 'tps-building-wire',
+    'Data, coax & security cable': 'data-coax-cable',
+    'Joints, lugs & connectors': 'joints-connectors',
+    'Rigid & corrugated conduit': 'conduit',
+    'Conduit fittings': 'conduit-fittings',
+    'Ceiling fans': 'ceiling-fans',
+    'Exhaust fans & heaters': 'exhaust-fans',
+    'Air conditioning install': 'air-conditioning',
+    'Data & TV outlets': 'data-tv-outlets',
+    'Patch leads & connectors': 'patch-leads',
+    'Antennas & amplifiers': 'antennas',
+    'Smoke alarms': 'smoke-alarms',
+    'Wiring accessories': 'wiring-accessories',
+    'Tapes, ties & sundries': 'sundries',
+    'Distribution boards': 'distribution-boards',
+    'Meter boxes & mains': 'meter-boxes',
+    'PV isolation & protection': 'pv-isolation',
+    'Solar accessories': 'solar-accessories',
+    'EV charging': 'ev-charging',
+    'PPE & lockout': 'ppe-lockout',
 }
 
 # Brand names that match an existing brand page (data/brands.ts)
@@ -82,6 +115,7 @@ BRAND = {
     'Omron': 'omron',
     'Mean Well': 'mean-well',
     'Rittal': 'rittal',
+    'WAGO': 'wago',
 }
 
 

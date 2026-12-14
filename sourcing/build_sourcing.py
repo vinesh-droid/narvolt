@@ -948,6 +948,261 @@ for d in ("Contact cleaner spray", "Silicone sealant neutral cure", "Cable pulli
     add(G, "Consumables", "Workshop consumables", "Generic", "Range", d, "", unit="pack",
         priority="Core - hold stock" if "Danger" in d or "screws" in d else "Range - order in")
 
+# =============================================================== 16-25 CONTRACTOR RANGES
+# Added Dec 2026: the residential/commercial ranges an electrical contractor buys
+# (power points, lighting, building cable, conduit, fans, data/TV, accessories,
+# switchboards, solar/EV, safety). Series names from manufacturer ranges sold
+# through Australian wholesalers; part numbers left for the supplier to confirm.
+BRANDS.update({
+    "HPM": ("HPM (Legrand)", "Australia/France", "Electrical wholesalers", "https://www.legrand.com.au", "HPM is Legrand's Australian brand (Excel Life, Linea)."),
+    "Legrand": ("Legrand", "France", "Electrical wholesalers", "https://www.legrand.com.au", ""),
+    "Trader": ("Trader", "Australia", "Electrical wholesalers - confirm", "", "Budget wiring accessories (Cougar, Puma, Flat Cat)."),
+    "NLS": ("NLS (National Light Sources)", "Australia", "Electrical wholesalers - confirm", "", "Wiring accessories and LED lighting."),
+    "SAL": ("SAL", "Australia", "Electrical wholesalers", "https://www.sal.net.au", "LED downlights, battens, floodlights."),
+    "Brilliant": ("Brilliant Lighting", "Australia", "Electrical wholesalers / lighting distributors", "", ""),
+    "Martec": ("Martec", "Australia", "Electrical wholesalers", "", "Lighting, ceiling and exhaust fans."),
+    "Mercator": ("Mercator", "Australia", "Electrical wholesalers", "", "Lighting, fans, IKUU smart range."),
+    "Hunter Pacific": ("Hunter Pacific", "Australia", "Electrical and lighting wholesalers", "", "Ceiling fans."),
+    "IXL": ("IXL", "Australia", "Electrical wholesalers / hardware", "", "Tastic bathroom heaters."),
+    "Clevertronics": ("Clevertronics", "Australia", "Electrical wholesalers", "", "Exit and emergency lighting."),
+    "Stanilite": ("Stanilite", "Australia", "Electrical wholesalers", "", "Exit and emergency lighting."),
+    "Red": ("Red Smoke Alarms", "Australia", "Electrical wholesalers", "", "240 V and lithium smoke alarms."),
+    "Brooks": ("Brooks", "Australia", "Electrical wholesalers / fire suppliers", "", "Smoke and heat alarms."),
+    "Electra": ("Electra Cables", "Australia", "Electrical wholesalers", "", "Building wire and TPS."),
+    "Iplex": ("Iplex", "Australia", "Electrical and plumbing wholesalers", "", "PVC conduit."),
+    "Matchmaster": ("Matchmaster", "Australia", "Electrical and antenna wholesalers", "", "TV antennas, amplifiers, connectors."),
+    "Kingray": ("Kingray", "Australia", "Electrical and antenna wholesalers", "", "TV amplifiers and splitters."),
+    "IMO": ("IMO Precision Controls", "UK", "Solar and electrical wholesalers", "", "DC isolators for PV."),
+    "Staubli": ("Stäubli", "Switzerland", "Solar wholesalers", "", "MC4 PV connectors."),
+    "Ohme": ("Ohme", "UK", "Electrical wholesalers", "", "EV chargers."),
+    "Cabac": ("CABAC", "Australia", "Electrical wholesalers", "", "Lugs, ties, labels, accessories."),
+
+})
+
+def series_lines(group, cat, brand, series, items, core=()):
+    for d in items:
+        add(group, cat, series, brand, series, d, "", priority="Core - hold stock" if d in core else "Range - order in")
+
+# ---------------------------------------------------------------- 16 POWER POINTS & SWITCHES
+G = "Power points & switches"
+GPO = ["Single switched socket 10 A", "Double switched socket 10 A", "Double switched socket 10 A with USB A+C",
+       "Single switched socket 15 A", "Double switched socket 10 A extra switch", "Single socket 10 A unswitched"]
+SW = ["Switch 1-gang 10 A", "Switch 2-gang 10 A", "Switch 3-gang 10 A", "Switch 4-gang 10 A", "Switch 6-gang 10 A",
+      "Blank plate", "Architrave switch 1-gang", "Push-button dimmer LED", "Rotary dimmer LED", "Fan speed controller 3-speed"]
+for brand, series, core in [
+    ("Clipsal", "Iconic", True), ("Clipsal", "2000 Series", True), ("Clipsal", "Classic C2000", False),
+    ("Clipsal", "Saturn Zen", False), ("HPM", "Excel Life", True), ("Hager", "Silhouette", False),
+    ("Trader", "Cougar", False), ("NLS", "Classic Style", False)]:
+    series_lines(G, "Power points", brand, series, GPO,
+                 core=GPO[:3] if core else ())
+    series_lines(G, "Switches & dimmers", brand, series, SW,
+                 core=SW[:3] if core else ())
+for d in ("Weatherproof single socket 10 A IP66", "Weatherproof double socket 10 A IP66", "Weatherproof single socket 15 A IP66",
+          "Weatherproof socket 20 A 3-pin IP66", "Weatherproof switch 1-gang IP66", "Weatherproof switch 2-gang IP66",
+          "Weatherproof enclosure 2-gang IP66", "Weatherproof cover for flush GPO IP53"):
+    for b, s in [("Clipsal", "56 Series"), ("HPM", "Weatherproof"), ("Hager", "Weatherproof")]:
+        add(G, "Weatherproof", "Weatherproof outlets & switches", b, s, d, "",
+            priority="Core - hold stock" if b == "Clipsal" and "double socket 10 A" in d else "Range - order in")
+for d in ("Surface socket single 10 A", "Surface socket double 10 A", "Bench-top power unit 2 x 10 A + USB",
+          "Pop-up power outlet 2 x 10 A", "DIN-rail socket outlet 10 A", "Caravan inlet 15 A IP44", "Cooker switch 45 A with socket",
+          "Mounting block surface 1-gang", "Wall plate cover plate 1-gang"):
+    add(G, "Power points", "Surface, bench & specialty", "Clipsal", "Range", d, "")
+    add(G, "Power points", "Surface, bench & specialty", "HPM", "Range", d, "")
+
+# ---------------------------------------------------------------- 17 LIGHTING
+G = "Lighting"
+for b, s in [("SAL", "Range"), ("Clipsal", "Range"), ("Brilliant", "Range"), ("Martec", "Range"), ("NLS", "Range")]:
+    for d in ("LED downlight 9 W tri-colour 90 mm cut-out", "LED downlight 13 W tri-colour 90 mm cut-out",
+              "LED downlight 10 W dimmable 70 mm cut-out", "LED gimbal downlight 10 W tri-colour", "LED downlight IP44 bathroom 9 W"):
+        add(G, "Downlights", "LED downlights", b, s, d, "",
+            priority="Core - hold stock" if b == "SAL" and "9 W tri-colour" in d else "Range - order in")
+for b in ("SAL", "NLS", "Brilliant"):
+    for d in ("LED batten 2 ft 20 W", "LED batten 4 ft 40 W tri-colour", "LED batten 4 ft with sensor",
+              "Weatherproof LED batten 4 ft IP65", "LED highbay 100 W UFO", "LED highbay 150 W UFO", "LED highbay 200 W UFO"):
+        add(G, "Battens & highbays", "Linear and high-bay", b, "Range", d, "",
+            priority="Core - hold stock" if b == "SAL" and d == "LED batten 4 ft 40 W tri-colour" else "Range - order in")
+for b in ("SAL", "Brilliant", "Mercator"):
+    for d in ("LED floodlight 10 W", "LED floodlight 20 W", "LED floodlight 30 W with sensor", "LED floodlight 50 W",
+              "LED floodlight 100 W", "Twin spotlight with sensor", "Outdoor wall light up/down IP65", "LED bulkhead IP65"):
+        add(G, "Floodlights & outdoor", "Floodlights and outdoor", b, "Range", d, "")
+for b in ("Clevertronics", "Stanilite", "Legrand"):
+    for d in ("LED exit sign maintained wall/ceiling", "LED exit sign running man single-sided", "Emergency spitfire LED",
+              "Emergency LED downlight", "Emergency LED batten 4 ft", "Exit sign test switch / key"):
+        add(G, "Exit & emergency", "Exit and emergency lighting", b, "Range", d, "")
+for b in ("Martec", "Brilliant", "Mercator"):
+    for d in ("LED oyster 24 W tri-colour", "LED oyster 30 W tri-colour", "LED panel 600 x 600 36 W", "Pendant suspension cord set",
+              "Batten holder 1-way"):
+        add(G, "Ceiling & wall lights", "Interior fittings", b, "Range", d, "")
+for d in ("PE cell twist-lock", "PE cell wall-mount", "Motion sensor 360° ceiling", "Motion sensor wall 180°",
+          "Microwave sensor ceiling", "Daylight sensor DIN-rail"):
+    for b in ("Clipsal", "HPM"):
+        add(G, "Sensors & PE cells", "Sensors", b, "Range", d, "")
+for d in ("LED strip 12 V 5 m warm white", "LED strip 24 V 5 m cool white", "LED strip aluminium profile 2 m",
+          "LED driver 12 V 60 W", "LED driver 24 V 100 W", "LED driver dimmable 24 V 60 W"):
+    add(G, "Strip lights & drivers", "LED strip", "Brilliant", "Range", d, "")
+    add(G, "Strip lights & drivers", "LED strip", "Mean Well", "LPV / HLG", d, "") if "driver" in d else None
+for d in ("LED globe B22 9 W", "LED globe E27 9 W", "LED GU10 5 W", "LED MR16 12 V 5 W", "LED candle E14 4 W",
+          "Electronic transformer 12 V 60 W"):
+    add(G, "Lamps & globes", "Globes", "NLS", "Range", d, "", unit="each",
+        priority="Core - hold stock" if d.startswith(("LED globe B22", "LED GU10")) else "Range - order in")
+
+# ---------------------------------------------------------------- 18 BUILDING CABLE
+G = "Building cable"
+for size, core in [("1.0", False), ("1.5", True), ("2.5", True), ("4", True), ("6", True), ("10", False), ("16", False)]:
+    for b in ("Olex", "Prysmian", "Electra"):
+        add(G, "TPS & building wire", "TPS flat twin & earth", b, "TPS", f"TPS twin & earth {size} mm² 100 m",
+            f"{size} mm²", unit="100 m roll", priority="Core - hold stock" if core and b == "Olex" else "Range - order in")
+for size in ("2.5", "4", "6", "10", "16", "25"):
+    for colour in ("red", "black", "green/yellow"):
+        add(G, "TPS & building wire", "Single-core building wire", "Olex", "V-90 building wire",
+            f"Building wire {size} mm² {colour} 100 m", f"{size} mm² {colour}", unit="100 m roll",
+            priority="Core - hold stock" if size in ("2.5", "6") else "Range - order in")
+for size in ("6", "10", "16"):
+    for colour in ("red", "black"):
+        add(G, "TPS & building wire", "Single double insulated (SDI)", "Prysmian", "SDI",
+            f"Single double insulated {size} mm² {colour} 100 m", f"{size} mm² {colour}", unit="100 m roll")
+for d in ("Orange circular 2.5 mm² 3-core + E 100 m", "Orange circular 2.5 mm² 4-core + E 100 m", "Orange circular 4 mm² 3-core + E 100 m",
+          "Orange circular 6 mm² 4-core + E 100 m", "Flex 0.75 mm² 3-core white 100 m", "Flex 1.0 mm² 3-core white 100 m"):
+    add(G, "TPS & building wire", "Circular and flex", "Olex", "Range", d, "", unit="100 m roll")
+for d in ("Cat6 UTP solid 305 m box", "Cat6A U/FTP 305 m box", "RG6 quad shield coax 305 m", "Security cable 4-core 300 m",
+          "Security cable 6-core shielded 300 m", "Speaker cable 2 x 1.5 mm² 100 m", "Telephone cable 2-pair 100 m"):
+    add(G, "Data, coax & security cable", "Low-voltage cable", "Prysmian", "Range", d, "", unit="each",
+        priority="Core - hold stock" if d.startswith(("Cat6 UTP", "RG6")) else "Range - order in")
+for d in ("Cast resin joint kit 4-core 2.5-6 mm²", "Cast resin joint kit 4-core 10-25 mm²", "Heat-shrink kit assorted",
+          "Heat-shrink tube 12 mm black 1.2 m", "Cable lug copper 6 mm² M6 (pack 100)", "Cable lug copper 16 mm² M8 (pack 50)",
+          "Lever connector 3-way (pack 50)", "Screw connector strip 12-way 10 A"):
+    add(G, "Joints, lugs & connectors", "Joints and terminations", "Cabac" if "lug" in d.lower() or "Heat" in d else ("WAGO" if "Lever" in d else "Generic"),
+        "Range", d, "", unit="each")
+
+# ---------------------------------------------------------------- 19 CONDUIT & FITTINGS
+G = "Conduit & fittings"
+for size in (20, 25, 32, 40, 50):
+    add(G, "Rigid & corrugated conduit", "Rigid PVC conduit", "Clipsal", "Rigid conduit", f"Rigid conduit {size} mm medium duty grey 4 m",
+        f"{size} mm", unit="each", priority="Core - hold stock" if size in (20, 25) else "Range - order in")
+    add(G, "Rigid & corrugated conduit", "Rigid PVC conduit", "Iplex", "Rigid conduit", f"Rigid conduit {size} mm heavy duty orange 4 m",
+        f"{size} mm", unit="each")
+for size in (20, 25, 32):
+    for colour, length in (("grey", "25 m"), ("orange heavy duty", "25 m"), ("white communications", "50 m")):
+        add(G, "Rigid & corrugated conduit", "Corrugated conduit", "Clipsal", "Corrugated conduit",
+            f"Corrugated conduit {size} mm {colour} {length}", f"{size} mm", unit="each",
+            priority="Core - hold stock" if size == 20 and colour == "grey" else "Range - order in")
+FIT = ["Solid elbow", "Inspection elbow", "Coupling", "Plain-to-screw adaptor", "Inspection tee", "Junction box 1-way",
+       "Junction box 2-way", "Junction box 3-way", "Junction box 4-way", "Sweep bend", "Saddle (pack 100)", "Lock ring", "End plug",
+       "Plain reducer to next size"]
+for size in (20, 25, 32):
+    for d in FIT:
+        add(G, "Conduit fittings", "Fittings", "Clipsal", "PVC fittings", f"{d} {size} mm", f"{size} mm",
+            unit="pack" if "pack" in d else "each",
+            priority="Core - hold stock" if size == 20 and d in ("Solid elbow", "Coupling", "Saddle (pack 100)", "Junction box 2-way") else "Range - order in")
+for d in ("PVC conduit solvent cement 250 ml", "PVC conduit solvent cement 500 ml", "Draw wire 30 m", "Conduit bending spring 20 mm",
+          "Conduit bending spring 25 mm", "Cable duct 25 x 16 mm white 4 m", "Cable duct 40 x 25 mm white 4 m", "Skirting duct 50 mm 3 m"):
+    add(G, "Conduit fittings", "Glue, tools and surface duct", "Clipsal", "Range", d, "")
+
+# ---------------------------------------------------------------- 20 FANS, VENTILATION & A/C
+G = "Fans, ventilation & A/C"
+for b in ("Mercator", "Hunter Pacific", "Brilliant", "Martec"):
+    for d in ("DC ceiling fan 52 in white with remote", "DC ceiling fan 52 in with LED light", "AC ceiling fan 48 in 4-blade white",
+              "AC ceiling fan 56 in timber blades", "Outdoor-rated ceiling fan 52 in IP44"):
+        add(G, "Ceiling fans", "Ceiling fans", b, "Range", d, "")
+for b in ("Martec", "Mercator", "Clipsal"):
+    for d in ("Exhaust fan ceiling 250 mm", "Exhaust fan ceiling 250 mm with LED light", "Exhaust fan wall/window 150 mm",
+              "Inline duct fan 150 mm", "Exhaust fan ducted 3-speed high flow"):
+        add(G, "Exhaust fans & heaters", "Exhaust fans", b, "Range", d, "")
+for d in ("3-in-1 bathroom heater, fan and light", "2-lamp heat light", "4-lamp heat light", "Heat lamp globe 275 W",
+          "Flexible ducting 150 mm 6 m", "Roof/eave vent kit 150 mm", "Fan speed controller 3-speed", "Ceiling fan drop rod 900 mm"):
+    add(G, "Exhaust fans & heaters", "Heaters and accessories", "IXL" if "heat" in d.lower() else "Martec", "Range", d, "")
+for d in ("Pair coil 1/4 + 3/8 in 20 m", "Pair coil 1/4 + 1/2 in 20 m", "Duct and capping 75 mm 2 m", "Duct and capping 90 mm 2 m",
+          "Duct elbow/bend set 75 mm", "Wall bracket for outdoor unit 450 mm", "Condensate drain hose 16 mm 20 m",
+          "Interconnect cable 4-core 1.5 mm² 30 m", "A/C isolator 20 A 2-pole IP66", "A/C isolator 35 A 2-pole IP66"):
+    add(G, "Air conditioning install", "Split system install", "Generic" if "isolator" not in d else "Clipsal", "Range", d, "")
+
+# ---------------------------------------------------------------- 21 TV, DATA & PHONE
+G = "TV, data & phone"
+for b, s in [("Clipsal", "Iconic / 2000"), ("HPM", "Excel Life")]:
+    for d in ("Cat6 RJ45 jack", "Wall plate 1-port data", "Wall plate 2-port data", "Wall plate 4-port data",
+              "TV coax outlet F-type", "TV coax outlet PAL", "TV + data combo plate", "HDMI wall plate", "Phone RJ12 outlet"):
+        add(G, "Data & TV outlets", "Outlets and jacks", b, s, d, "",
+            priority="Core - hold stock" if d in ("Cat6 RJ45 jack", "Wall plate 2-port data") and b == "Clipsal" else "Range - order in")
+for length in ("0.5", "1", "2", "3", "5", "10"):
+    add(G, "Patch leads & connectors", "Cat6 patch leads", "Generic", "Range", f"Cat6 patch lead {length} m", f"{length} m")
+for d in ("F-connector RG6 compression (pack 50)", "F-connector compression tool", "RJ45 plug Cat6 (pack 100)", "RJ45 crimp tool",
+          "Patch panel 24-port Cat6", "Data cabinet wall 6RU", "Data cabinet wall 12RU", "Cable manager 1RU"):
+    add(G, "Patch leads & connectors", "Connectors, panels and cabinets", "Generic", "Range", d, "")
+for b in ("Matchmaster", "Kingray"):
+    for d in ("UHF phased-array antenna", "Combo VHF/UHF antenna", "Masthead amplifier with power supply", "Distribution amplifier 4-output",
+              "Splitter 2-way", "Splitter 3-way", "Splitter 4-way", "Wall plate amplifier", "Antenna installation kit"):
+        add(G, "Antennas & amplifiers", "TV reception", b, "Range", d, "")
+
+# ---------------------------------------------------------------- 22 ELECTRICAL ACCESSORIES
+G = "Electrical accessories"
+for b, s in [("Clipsal", "755 Series"), ("Red", "R240 / R10"), ("Brooks", "Range")]:
+    for d in ("Smoke alarm 240 V photoelectric with 9 V backup", "Smoke alarm 240 V photoelectric 10-year lithium backup",
+              "Smoke alarm 10-year lithium sealed (non-mains)", "Heat alarm 240 V", "Wireless interconnect module",
+              "Smoke alarm mounting base / plug-in lead"):
+        add(G, "Smoke alarms", "Smoke and heat alarms", b, s, d, "",
+            priority="Core - hold stock" if b == "Clipsal" and "lithium backup" in d else "Range - order in")
+for d in ("Mounting block 1-gang", "Plaster bracket (pack 10)", "Batten holder 1-way", "Ceiling rose 3-terminal",
+          "Junction box 4-terminal 20 A", "Junction box 6-terminal 32 A", "Active link 7-way", "Neutral link 12-way",
+          "Insulated busbar pin-type 12-pole", "Insulating shroud set", "Plug top 10 A", "Plug top 15 A", "Extension socket 10 A",
+          "Extension lead 10 A 10 m", "Extension lead 15 A 15 m", "Power board 6-outlet with overload"):
+    add(G, "Wiring accessories", "Wiring accessories", "Clipsal", "Range", d, "",
+        priority="Core - hold stock" if d in ("Mounting block 1-gang", "Plaster bracket (pack 10)", "Junction box 4-terminal 20 A") else "Range - order in")
+for d in ("PVC insulation tape 18 mm black (pack 10)", "PVC insulation tape assorted colours (pack 10)", "Duct tape 48 mm",
+          "Cable ties 200 mm black (pack 100)", "Cable ties 300 mm black (pack 100)", "Cable clip 1.5-2.5 mm TPS (pack 100)",
+          "Wall plugs 6 mm (pack 100)", "Electrical warning tape 'Electric cable below' 100 m", "Test tags (roll 500)",
+          "Silicone neutral cure clear", "Crayon / lumber marker", "Batteries 9 V (pack 4)"):
+    add(G, "Tapes, ties & sundries", "Sundries", "Cabac" if "tie" in d.lower() or "tag" in d.lower() else "Generic", "Range", d, "",
+        unit="pack" if "pack" in d or "roll" in d else "each",
+        priority="Core - hold stock" if "tape 18 mm" in d or "200 mm" in d else "Range - order in")
+
+# ---------------------------------------------------------------- 23 SWITCHBOARDS & METER BOXES
+G = "Switchboards & meter boxes"
+for b in ("Clipsal", "Hager", "NHP"):
+    for d in ("Switchboard surface 12-pole", "Switchboard surface 24-pole", "Switchboard surface 36-pole", "Switchboard flush 24-pole",
+              "Switchboard flush 36-pole", "Switchboard flush 48-pole", "Weatherproof enclosure 4-pole IP65", "Weatherproof enclosure 8-pole IP65",
+              "Weatherproof enclosure 12-pole IP65", "Weatherproof enclosure 18-pole IP65"):
+        add(G, "Distribution boards", "Residential and light commercial", b, "Range", d, "",
+            priority="Core - hold stock" if b == "Clipsal" and d in ("Switchboard surface 24-pole", "Weatherproof enclosure 8-pole IP65") else "Range - order in")
+for d in ("Meter box single domestic", "Meter box double domestic", "Meter box with switchboard cut-out", "Meter panel and enclosure 2-door",
+          "Mains connection box", "Main switch 63 A 2-pole", "Main switch 100 A 2-pole", "Main switch 100 A 3-pole",
+          "Service fuse 100 A 500 V", "Earth stake copper-clad 1.2 m", "Earth clamp for stake", "Earth bar 10-way"):
+    add(G, "Meter boxes & mains", "Metering and mains", "Clipsal" if "Earth" not in d else "Generic", "Range", d, "")
+
+# ---------------------------------------------------------------- 24 SOLAR & EV
+G = "Solar & EV"
+for b in ("IMO", "Clipsal", "NHP"):
+    for d in ("DC isolator 2-pole 1000 V 32 A rooftop IP66", "DC isolator 4-pole 1000 V 32 A rooftop IP66",
+              "DC isolator 2-pole 600 V 25 A IP66", "PV array isolation box with DC MCB", "AC isolator 40 A 2-pole inverter IP66"):
+        add(G, "PV isolation & protection", "DC isolators", b, "Range", d, "")
+for d in ("MC4 connector pair 4-6 mm²", "MC4 Y-branch pair", "MC4 crimp tool", "MC4 spanner set",
+          "Solar cable 4 mm² red 100 m", "Solar cable 4 mm² black 100 m", "Solar cable 6 mm² red 100 m", "Solar cable 6 mm² black 100 m",
+          "DC MCB 2-pole 1000 V 16 A", "PV fuse 15 A 1000 V gPV", "Solar labels kit (AS/NZS 5033)"):
+    b = "Staubli" if "MC4" in d else ("Prysmian" if "cable" in d else ("Bussmann" if "fuse" in d else "Generic"))
+    add(G, "Solar accessories", "Connectors, cable, labels", b, "Range", d, "", unit="100 m roll" if "100 m" in d else "each")
+for b, s in [("Schneider Electric", "EVlink"), ("Ohme", "Home Pro / ePod")]:
+    for d in ("EV charger 7 kW single-phase tethered", "EV charger 7 kW single-phase socket", "EV charger 22 kW three-phase socket",
+              "EV charger pedestal mount", "Type 2 charging cable 5 m"):
+        add(G, "EV charging", "EV chargers", b, s, d, "")
+
+# ---------------------------------------------------------------- 25 SAFETY EQUIPMENT
+G = "Safety equipment"
+for d in ("Insulated gloves Class 00 (500 V)", "Insulated gloves Class 0 (1000 V)", "Leather glove protectors", "Arc flash kit 8 cal",
+          "Arc flash face shield", "Safety glasses clear", "Safety glasses tinted", "Earmuffs Class 5", "First aid kit vehicle",
+          "Knee pads", "Insulated mat 1 m x 1 m", "Lockout kit electrical", "Lockout tags (pack 25)", "Telescopic hot stick",
+          "Rescue hook insulated", "Hi-vis vest", "Hard hat with chin strap"):
+    add(G, "PPE & lockout", "PPE and isolation", "Brady" if "ock" in d else "Generic", "Range", d, "",
+        priority="Core - hold stock" if d in ("Safety glasses clear", "Lockout tags (pack 25)") else "Range - order in")
+
+# extra tools & fixings for contractors (existing group)
+G = "Tools & consumables"
+for d in ("Self-drilling screws 10g x 16 mm (bucket 1000)", "Timber screws 8g x 30 mm (pack 500)", "Plasterboard anchors (pack 100)",
+          "Masonry anchors 6 mm (pack 50)", "Saddle screws (pack 1000)", "Drill bit set HSS 13-piece", "Masonry drill bit 6 mm",
+          "Hole saw 68 mm (GPO)", "Hole saw 90 mm (downlight)", "Hole saw kit electricians", "Tool bag electricians", "Head torch LED",
+          "Stud finder", "Fish tape / cable rods kit", "Pole fuse remover"):
+    add(G, "Fixings & hand tools", "Fixings and hand tools", "Generic", "Range", d, "",
+        unit="pack" if any(k in d for k in ("pack", "bucket")) else "each",
+        priority="Core - hold stock" if "Hole saw 90" in d or "Saddle screws" in d else "Range - order in")
+
 # ================================================================ write workbook
 wb = Workbook()
 ARIAL = "Arial"

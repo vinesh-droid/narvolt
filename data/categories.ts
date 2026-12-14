@@ -171,7 +171,111 @@ export const categories: Category[] = [
   ),
   sub('tools', 'Tools', 'tools-consumables'),
   sub('consumables', 'Consumables', 'tools-consumables'),
+  sub('fixings-hand-tools', 'Fixings & hand tools', 'tools-consumables'),
+
+  // ── Contractor ranges ───────────────────────────────────────────────
+  group(
+    'power-points-switches',
+    'Power points & switches',
+    'Power points, switches, dimmers and weatherproof outlets from Clipsal, HPM, Hager and more.',
+  ),
+  sub('power-points', 'Power points', 'power-points-switches'),
+  sub('switches-dimmers', 'Switches & dimmers', 'power-points-switches'),
+  sub('weatherproof', 'Weatherproof', 'power-points-switches'),
+
+  group(
+    'lighting',
+    'Lighting',
+    'LED downlights, battens, floodlights, exit and emergency, sensors and globes.',
+  ),
+  sub('downlights', 'Downlights', 'lighting'),
+  sub('battens-highbays', 'Battens & highbays', 'lighting'),
+  sub('floodlights-outdoor', 'Floodlights & outdoor', 'lighting'),
+  sub('exit-emergency', 'Exit & emergency', 'lighting'),
+  sub('ceiling-wall-lights', 'Ceiling & wall lights', 'lighting'),
+  sub('lighting-sensors', 'Sensors & PE cells', 'lighting'),
+  sub('strip-lights', 'Strip lights & drivers', 'lighting'),
+  sub('lamps-globes', 'Lamps & globes', 'lighting'),
+
+  group(
+    'building-cable',
+    'Building cable',
+    'TPS, building wire, data and coax cable, joints and connectors.',
+  ),
+  sub('tps-building-wire', 'TPS & building wire', 'building-cable'),
+  sub('data-coax-cable', 'Data, coax & security cable', 'building-cable'),
+  sub('joints-connectors', 'Joints, lugs & connectors', 'building-cable'),
+
+  group(
+    'conduit-fittings-group',
+    'Conduit & fittings',
+    'Rigid and corrugated conduit, fittings, glue and surface duct.',
+  ),
+  sub('conduit', 'Rigid & corrugated conduit', 'conduit-fittings-group'),
+  sub('conduit-fittings', 'Conduit fittings', 'conduit-fittings-group'),
+
+  group(
+    'fans-ventilation',
+    'Fans, ventilation & A/C',
+    'Ceiling fans, exhaust fans, bathroom heaters and split system install gear.',
+  ),
+  sub('ceiling-fans', 'Ceiling fans', 'fans-ventilation'),
+  sub('exhaust-fans', 'Exhaust fans & heaters', 'fans-ventilation'),
+  sub('air-conditioning', 'Air conditioning install', 'fans-ventilation'),
+
+  group(
+    'tv-data-phone',
+    'TV, data & phone',
+    'Data and TV outlets, patch leads, cabinets, antennas and amplifiers.',
+  ),
+  sub('data-tv-outlets', 'Data & TV outlets', 'tv-data-phone'),
+  sub('patch-leads', 'Patch leads & connectors', 'tv-data-phone'),
+  sub('antennas', 'Antennas & amplifiers', 'tv-data-phone'),
+
+  group(
+    'accessories',
+    'Electrical accessories',
+    'Smoke alarms, wiring accessories, tapes, ties and sundries.',
+  ),
+  sub('smoke-alarms', 'Smoke alarms', 'accessories'),
+  sub('wiring-accessories', 'Wiring accessories', 'accessories'),
+  sub('sundries', 'Tapes, ties & sundries', 'accessories'),
+
+  group(
+    'switchboards',
+    'Switchboards & meter boxes',
+    'Distribution boards, weatherproof enclosures, meter boxes and mains gear.',
+  ),
+  sub('distribution-boards', 'Distribution boards', 'switchboards'),
+  sub('meter-boxes', 'Meter boxes & mains', 'switchboards'),
+
+  group('solar-ev', 'Solar & EV', 'PV isolators, MC4 connectors, solar cable and EV chargers.'),
+  sub('pv-isolation', 'PV isolation & protection', 'solar-ev'),
+  sub('solar-accessories', 'Solar accessories', 'solar-ev'),
+  sub('ev-charging', 'EV charging', 'solar-ev'),
+
+  group('safety', 'Safety equipment', 'Insulated gloves, arc flash, lockout and PPE.'),
+  sub('ppe-lockout', 'PPE & lockout', 'safety'),
 ];
 
 /** Mega menu order. */
-export const menuGroups = categories.filter((c) => !c.parentSlug).map((c) => c.slug);
+const contractorGroups = [
+  'power-points-switches',
+  'lighting',
+  'building-cable',
+  'conduit-fittings-group',
+  'fans-ventilation',
+  'tv-data-phone',
+  'accessories',
+  'switchboards',
+  'solar-ev',
+  'safety',
+];
+
+/** Mega menu order: contractor ranges first, then industrial. */
+export const menuGroups = [
+  ...contractorGroups,
+  ...categories
+    .filter((c) => !c.parentSlug && !contractorGroups.includes(c.slug))
+    .map((c) => c.slug),
+];
