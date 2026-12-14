@@ -54,6 +54,15 @@ export interface Product {
   verified: boolean;
   /** Higher = shown in "Popular this week". */
   popularity?: number;
+  /** No sell price yet: shows "Price on request" and goes to a quote, not the cart. */
+  priceOnRequest?: boolean;
+  /** Selling unit from the sourcing list, e.g. "each", "pack", "100 m roll". */
+  unit?: string;
+  packQty?: number;
+  /** False when the manufacturer part number is still to be confirmed. */
+  hasPartNo?: boolean;
+  /** Master sourcing list line, e.g. NV-00123. */
+  lineId?: string;
 }
 
 export type FacetType = 'checkbox' | 'chips' | 'select';
@@ -78,5 +87,7 @@ export interface Brand {
   name: string;
   logo?: string;
   intro: string;
+  /** Shown in the home page brand grid. */
+  featured?: boolean;
   ranges: { name: string; desc: string; categorySlug: string }[];
 }

@@ -4,7 +4,8 @@ import { useState } from 'react';
 import * as Dialog from '@radix-ui/react-dialog';
 import { X } from 'lucide-react';
 import type { Product } from '@/types/catalog';
-import { PartNo, PhotoSlot, Price } from '@/components/ui/bits';
+import { PartNo, PhotoSlot, ProductPrice } from '@/components/ui/bits';
+import { AddToQuoteButton } from '@/components/cart/AddToQuoteButton';
 import { StockPill } from '@/components/ui/StockPill';
 import { AddToCartButton } from '@/components/cart/AddToCartButton';
 import { Button } from '@/components/ui/Button';
@@ -35,13 +36,17 @@ function QtyAdd({ product }: { product: Product }) {
         aria-label={`Quantity for ${product.mfrPartNo}`}
         className="price min-h-tap w-16 rounded-ctl border border-line text-center"
       />
-      <AddToCartButton
-        productId={product.id}
-        title={product.title}
-        qty={qty}
-        label="Add"
-        size="md"
-      />
+      {product.priceOnRequest ? (
+        <AddToQuoteButton productId={product.id} title={product.title} qty={qty} label="Quote" />
+      ) : (
+        <AddToCartButton
+          productId={product.id}
+          title={product.title}
+          qty={qty}
+          label="Add"
+          size="md"
+        />
+      )}
     </div>
   );
 }
@@ -139,7 +144,7 @@ export function ResultsTable({ products, columns, brandNames }: Props) {
                   <StockPill product={p} />
                 </td>
                 <td className="px-3 py-3 text-right">
-                  <Price cents={p.price} suffix={false} />
+                  <ProductPrice product={p} suffix={false} />
                 </td>
                 <td className="px-4 py-3">
                   <QtyAdd product={p} />
@@ -170,7 +175,7 @@ export function ResultsTable({ products, columns, brandNames }: Props) {
               </dl>
             )}
             <div className="mt-3 flex items-center justify-between gap-2">
-              <Price cents={p.price} className="text-lg" />
+              <ProductPrice product={p} className="text-lg" />
               <StockPill product={p} />
             </div>
             <div className="mt-3 flex items-center justify-between gap-2">
@@ -267,7 +272,7 @@ export function ResultsTable({ products, columns, brandNames }: Props) {
                         </th>
                         {compared.map((p) => (
                           <td key={p.id} className="p-2">
-                            <Price cents={p.price} suffix={false} />
+                            <ProductPrice product={p} suffix={false} />
                           </td>
                         ))}
                       </tr>

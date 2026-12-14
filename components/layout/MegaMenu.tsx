@@ -28,9 +28,12 @@ export function MegaMenu({ groups }: { groups: MenuGroup[] }) {
           align="start"
           sideOffset={10}
           collisionPadding={16}
-          className="nv-drop z-40 w-[min(1080px,calc(100vw-32px))] rounded-panel border border-line bg-white p-6 shadow-lift"
+          className="nv-drop z-40 w-[min(1240px,calc(100vw-32px))] rounded-panel border border-line bg-white p-6 shadow-lift"
         >
-          <nav aria-label="Product categories" className="grid grid-cols-4 gap-6">
+          <nav
+            aria-label="Product categories"
+            className="grid max-h-[70vh] grid-cols-5 gap-x-6 gap-y-5 overflow-y-auto"
+          >
             {groups.map((g) => (
               <div key={g.href}>
                 <Link
@@ -46,7 +49,7 @@ export function MegaMenu({ groups }: { groups: MenuGroup[] }) {
                       <Link
                         href={c.href}
                         onClick={() => setOpen(false)}
-                        className="block rounded-md px-2 py-1.5 text-[15px] text-ink hover:bg-row-hover hover:text-eyebrow"
+                        className="block rounded-md px-2 py-1 text-[14px] text-ink hover:bg-row-hover hover:text-eyebrow"
                       >
                         {c.name}
                       </Link>

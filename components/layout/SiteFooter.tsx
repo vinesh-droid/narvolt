@@ -6,10 +6,12 @@ const columns = [
   {
     title: 'Shop',
     links: [
-      { label: 'Protection & switching', href: '/c/circuit-protection' },
-      { label: 'Motor control & drives', href: '/c/motor-control' },
-      { label: 'Automation & control', href: '/c/automation' },
-      { label: 'Panel build', href: '/c/panel-build' },
+      { label: 'Circuit protection', href: '/c/circuit-protection' },
+      { label: 'Motor control', href: '/c/motor-control' },
+      { label: 'Drives & motors', href: '/c/drives-motors' },
+      { label: 'Automation', href: '/c/automation' },
+      { label: 'Enclosures & climate', href: '/c/enclosures-climate' },
+      { label: 'Cable & management', href: '/c/cable-management' },
       { label: 'Brands', href: '/brands' },
     ],
   },

@@ -1,6 +1,7 @@
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { notFound } from 'next/navigation';
+import clsx from 'clsx';
 import { X } from 'lucide-react';
 import { Breadcrumbs, breadcrumbJsonLd, type Crumb } from '@/components/layout/Breadcrumbs';
 import { FilterPanel, SortSelect, type FacetWithOptions } from '@/components/category/FilterPanel';
@@ -55,7 +56,15 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   const sp = await searchParams;
   const state = parseFilters(sp, category);
   const all = productsInCategory(category.slug);
-  const results = applyFilters(all, state);
+  const filtered = applyFilters(all, state);
+  const pageSize = 48;
+  const pages = Math.max(1, Math.ceil(filtered.length / pageSize));
+  const page = Math.min(pages, Math.max(1, Number(sp.page) || 1));
+  const results = filtered.slice((page - 1) * pageSize, page * pageSize);
+  const pageHref = (n: number) => {
+    const q = toQuery(state);
+    return categoryHref(category.slug) + (n > 1 ? `${q ? `${q}&` : '?'}page=${n}` : q);
+  };
   const parent = category.parentSlug ? getCategory(category.parentSlug) : undefined;
   const children = childCategories(category.slug);
   const guide = category.guideSlug ? getGuide(category.guideSlug) : undefined;
@@ -81,7 +90,7 @@ export default async function CategoryPage({ params, searchParams }: Props) {
   }));
 
   const columns = category.facets
-    .filter((f) => f.key !== 'brand')
+    .filter((f) => f.key !== 'brand' && f.key !== 'type')
     .slice(0, 4)
     .map((f) => ({ key: f.key, label: f.label.replace(/ \(.*\)/, '') }));
 
@@ -161,7 +170,14 @@ export default async function CategoryPage({ params, searchParams }: Props) {
               className="font-sans text-[15px] font-semibold"
               aria-live="polite"
             >
-              {results.length} {results.length === 1 ? 'product' : 'products'}
+              {filtered.length.toLocaleString('en-AU')}{' '}
+              {filtered.length === 1 ? 'product' : 'products'}
+              {pages > 1 && (
+                <span className="font-normal text-steel">
+                  {' '}
+                  · showing {(page - 1) * pageSize + 1}–{(page - 1) * pageSize + results.length}
+                </span>
+              )}
             </h2>
             <SortSelect state={state} options={sortOptions} />
           </div>
@@ -188,7 +204,38 @@ export default async function CategoryPage({ params, searchParams }: Props) {
             </ul>
           )}
           {results.length > 0 ? (
-            <ResultsTable products={results} columns={columns} brandNames={brandNames} />
+            <>
+              <ResultsTable products={results} columns={columns} brandNames={brandNames} />
+              {pages > 1 && (
+                <nav aria-label="Pages" className="mt-6 flex flex-wrap items-center gap-2">
+                  {page > 1 && (
+                    <Link href={pageHref(page - 1)} className="link mr-2 text-sm">
+                      Previous
+                    </Link>
+                  )}
+                  {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (
+                    <Link
+                      key={n}
+                      href={pageHref(n)}
+                      aria-current={n === page ? 'page' : undefined}
+                      className={clsx(
+                        'inline-flex h-10 min-w-10 items-center justify-center rounded-ctl border px-3 text-sm font-semibold',
+                        n === page
+                          ? 'border-ink bg-ink text-white'
+                          : 'border-line bg-white hover:border-ink',
+                      )}
+                    >
+                      {n}
+                    </Link>
+                  ))}
+                  {page < pages && (
+                    <Link href={pageHref(page + 1)} className="link ml-2 text-sm">
+                      Next
+                    </Link>
+                  )}
+                </nav>
+              )}
+            </>
           ) : (
             <div className="card p-10 text-center">
               <p className="font-semibold">No products match these filters.</p>

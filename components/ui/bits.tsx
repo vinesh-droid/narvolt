@@ -39,6 +39,31 @@ export function Price({
   );
 }
 
+/** Price ex GST, or "Price on request" for range items that have no sell price yet. */
+export function ProductPrice({
+  product,
+  className,
+  suffix = true,
+}: {
+  product: { price: Cents; priceOnRequest?: boolean };
+  className?: string;
+  suffix?: boolean;
+}) {
+  if (product.priceOnRequest)
+    return (
+      <span
+        className={clsx(
+          'whitespace-nowrap text-[15px] font-semibold text-steel',
+          className,
+          '!text-[15px]',
+        )}
+      >
+        Price on request
+      </span>
+    );
+  return <Price cents={product.price} className={className} suffix={suffix} />;
+}
+
 /** Labelled slot where a manufacturer photo will go. */
 export function PhotoSlot({
   label = 'Product photo',

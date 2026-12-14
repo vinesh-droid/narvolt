@@ -5,6 +5,7 @@ import { Download as DownloadIcon } from 'lucide-react';
 import { Breadcrumbs, breadcrumbJsonLd, type Crumb } from '@/components/layout/Breadcrumbs';
 import { Gallery } from '@/components/product/Gallery';
 import { PriceCard } from '@/components/product/PriceCard';
+import { QuoteCard } from '@/components/product/QuoteCard';
 import { InPageNav } from '@/components/product/InPageNav';
 import { ProductCard } from '@/components/product/ProductCard';
 import { CopyButton } from '@/components/ui/CopyButton';
@@ -22,8 +23,11 @@ import { site } from '@/lib/site';
 
 type Props = { params: Promise<{ slug: string }> };
 
+/** Priced products are built ahead; the rest of the range renders on first visit. */
 export function generateStaticParams() {
-  return allProducts().map((p) => ({ slug: p.slug }));
+  return allProducts()
+    .filter((p) => !p.lineId)
+    .map((p) => ({ slug: p.slug }));
 }
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
@@ -48,7 +52,10 @@ export default async function ProductPage({ params }: Props) {
     { name: 'Home', href: '/' },
     ...(parent ? [{ name: parent.name, href: categoryHref(parent.slug) }] : []),
     { name: category.name, href: categoryHref(category.slug) },
-    { name: product.mfrPartNo, href: `/p/${product.slug}` },
+    {
+      name: product.hasPartNo === false ? product.title : product.mfrPartNo,
+      href: `/p/${product.slug}`,
+    },
   ];
   const accessories = getProductsByIds(product.accessories);
   const alternatives = getProductsByIds(product.alternatives);
@@ -63,23 +70,25 @@ export default async function ProductPage({ params }: Props) {
     mpn: product.mfrPartNo,
     brand: { '@type': 'Brand', name: brand },
     category: category.name,
-    offers: {
-      '@type': 'Offer',
-      url: absolute(`/p/${product.slug}`),
-      priceCurrency: 'AUD',
-      price: (product.price / 100).toFixed(2),
-      priceSpecification: {
-        '@type': 'UnitPriceSpecification',
-        price: (product.price / 100).toFixed(2),
-        priceCurrency: 'AUD',
-        valueAddedTaxIncluded: false,
-      },
-      availability:
-        stockStatus(product) === 'in-stock'
-          ? 'https://schema.org/InStock'
-          : 'https://schema.org/BackOrder',
-      seller: { '@type': 'Organization', name: site.name },
-    },
+    offers: product.priceOnRequest
+      ? undefined
+      : {
+          '@type': 'Offer',
+          url: absolute(`/p/${product.slug}`),
+          priceCurrency: 'AUD',
+          price: (product.price / 100).toFixed(2),
+          priceSpecification: {
+            '@type': 'UnitPriceSpecification',
+            price: (product.price / 100).toFixed(2),
+            priceCurrency: 'AUD',
+            valueAddedTaxIncluded: false,
+          },
+          availability:
+            stockStatus(product) === 'in-stock'
+              ? 'https://schema.org/InStock'
+              : 'https://schema.org/BackOrder',
+          seller: { '@type': 'Organization', name: site.name },
+        },
   };
 
   return (
@@ -109,7 +118,7 @@ export default async function ProductPage({ params }: Props) {
               <span className="sr-only">Manufacturer part number: </span>
               {product.mfrPartNo}
             </p>
-            <CopyButton text={product.mfrPartNo} />
+            {product.hasPartNo !== false && <CopyButton text={product.mfrPartNo} />}
           </div>
           <p className="mt-1 font-mono text-[13px] text-steel">
             Narvolt code {product.narvoltCode}
@@ -131,7 +140,11 @@ export default async function ProductPage({ params }: Props) {
         </div>
 
         <div className="lg:sticky lg:top-[88px] lg:self-start">
-          <PriceCard product={product} />
+          {product.priceOnRequest ? (
+            <QuoteCard product={product} />
+          ) : (
+            <PriceCard product={product} />
+          )}
         </div>
       </div>
 
@@ -173,6 +186,14 @@ export default async function ProductPage({ params }: Props) {
 
         <section id="downloads" className="scroll-mt-32 pt-12">
           <h2 className="text-2xl tracking-[-0.5px]">Downloads</h2>
+          {product.downloads.length === 0 && (
+            <p className="mt-3 text-steel">
+              Datasheets and drawings are available on request.{' '}
+              <Link href="/contact" className="link">
+                Ask us
+              </Link>
+            </p>
+          )}
           <ul className="mt-4 grid max-w-[760px] gap-3 sm:grid-cols-2">
             {product.downloads.map((d) => (
               <li key={d.label} className="card flex items-center gap-3 p-4">

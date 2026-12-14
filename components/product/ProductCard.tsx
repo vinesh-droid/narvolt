@@ -1,7 +1,8 @@
 import Link from 'next/link';
 import type { Product } from '@/types/catalog';
 import { brandName } from '@/lib/catalog';
-import { PartNo, PhotoSlot, Price } from '@/components/ui/bits';
+import { PartNo, PhotoSlot, ProductPrice } from '@/components/ui/bits';
+import { AddToQuoteButton } from '@/components/cart/AddToQuoteButton';
 import { StockPill } from '@/components/ui/StockPill';
 import { AddToCartButton } from '@/components/cart/AddToCartButton';
 
@@ -18,10 +19,14 @@ export function ProductCard({ product }: { product: Product }) {
       <PartNo className="mt-1">{product.mfrPartNo}</PartNo>
       <div className="mt-auto pt-4">
         <div className="flex flex-wrap items-center justify-between gap-2">
-          <Price cents={product.price} className="text-lg" />
+          <ProductPrice product={product} className="text-lg" />
           <StockPill product={product} />
         </div>
-        <AddToCartButton productId={product.id} title={product.title} className="mt-3 w-full" />
+        {product.priceOnRequest ? (
+          <AddToQuoteButton productId={product.id} title={product.title} className="mt-3 w-full" />
+        ) : (
+          <AddToCartButton productId={product.id} title={product.title} className="mt-3 w-full" />
+        )}
       </div>
     </article>
   );

@@ -156,16 +156,18 @@ export function BrandGrid() {
           link={{ href: '/brands', label: 'All brands' }}
         />
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          {allBrands().map((b) => (
-            <li key={b.slug}>
-              <Link
-                href={`/brands/${b.slug}`}
-                className="card card-lift flex min-h-[88px] items-center justify-center p-4 text-center font-display text-lg font-bold tracking-[-0.5px] hover:text-eyebrow"
-              >
-                {b.name}
-              </Link>
-            </li>
-          ))}
+          {allBrands()
+            .filter((b) => b.featured)
+            .map((b) => (
+              <li key={b.slug}>
+                <Link
+                  href={`/brands/${b.slug}`}
+                  className="card card-lift flex min-h-[88px] items-center justify-center p-4 text-center font-display text-lg font-bold tracking-[-0.5px] hover:text-eyebrow"
+                >
+                  {b.name}
+                </Link>
+              </li>
+            ))}
         </ul>
       </Reveal>
     </section>

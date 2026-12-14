@@ -17,6 +17,8 @@ export interface MatchedRow extends BomRow {
   product?: Product;
   /** Closest part when there is no exact match. */
   suggestion?: Product;
+  /** Exact match on a "Price on request" range item: goes to the quote list. */
+  quoteOnly?: Product;
 }
 
 const HEADER = /^(part|mfr|manufacturer|item|sku|code)/i;
@@ -89,12 +91,14 @@ export function matchRows(rows: BomRow[]): MatchedRow[] {
   if (!byPart) {
     byPart = new Map();
     for (const p of allProducts()) {
-      byPart.set(normalisePart(p.mfrPartNo), p);
+      if (p.hasPartNo !== false && !byPart.has(normalisePart(p.mfrPartNo)))
+        byPart.set(normalisePart(p.mfrPartNo), p);
       byPart.set(normalisePart(p.narvoltCode), p);
     }
   }
   return rows.map((row) => {
     const product = byPart!.get(normalisePart(row.part));
+    if (product?.priceOnRequest) return { ...row, quoteOnly: product };
     if (product) return { ...row, product };
     const best = searchProducts(row.part, { limit: 1 }).parts[0]?.product;
     return { ...row, suggestion: best };
