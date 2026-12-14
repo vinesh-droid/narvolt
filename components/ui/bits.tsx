@@ -64,6 +64,29 @@ export function ProductPrice({
   return <Price cents={product.price} className={className} suffix={suffix} />;
 }
 
+/** The product's first photo, or the labelled placeholder until one is added. */
+export function ProductThumb({
+  product,
+  label = 'Photo',
+  className,
+}: {
+  product: { images: string[]; title: string };
+  label?: string;
+  className?: string;
+}) {
+  const src = product.images[0];
+  if (!src) return <PhotoSlot label={label} className={className} />;
+  return (
+    // eslint-disable-next-line @next/next/no-img-element
+    <img
+      src={src}
+      alt={product.title}
+      loading="lazy"
+      className={clsx('rounded-ctl border border-line bg-white object-contain p-1', className)}
+    />
+  );
+}
+
 /** Labelled slot where a manufacturer photo will go. */
 export function PhotoSlot({
   label = 'Product photo',

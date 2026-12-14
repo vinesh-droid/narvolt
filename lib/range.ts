@@ -23,6 +23,7 @@ interface RangeItem {
   notes: string | null;
   price: number | null;
   lead: number | null;
+  image: string | null;
 }
 
 const data = rangeData as { brands: { slug: string; name: string }[]; items: RangeItem[] };
@@ -115,7 +116,7 @@ function toProduct(r: RangeItem): Product {
       { location: 'Supplier', qty: 0 },
     ],
     leadTimeDays: r.lead,
-    images: [],
+    images: r.image ? [r.image] : [],
     downloads: [],
     accessories: [],
     alternatives: [],

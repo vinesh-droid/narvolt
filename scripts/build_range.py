@@ -15,6 +15,7 @@ import openpyxl
 ROOT = Path(__file__).resolve().parent.parent
 XLSX = ROOT / 'sourcing' / 'Narvolt-Electrical-Master-Sourcing-List.xlsx'
 OUT = ROOT / 'data' / 'range.json'
+IMAGES = ROOT / 'public' / 'products'
 
 # Master list "Category" -> website category slug (see data/categories.ts)
 CATEGORY = {
@@ -175,6 +176,11 @@ def main():
                 'notes': g(row, 'Notes'),
                 'price': price,
                 'lead': lead if isinstance(lead, int) else None,
+                'image': next(
+                    (f'/products/{p.name}' for ext in ('jpg', 'png', 'webp')
+                     if (p := IMAGES / f'{line_id}.{ext}').exists()),
+                    None,
+                ),
             }
         )
 
@@ -184,7 +190,8 @@ def main():
         'items': out,
     }
     OUT.write_text(json.dumps(data, ensure_ascii=False, separators=(',', ':')) + '\n')
-    print(f'Wrote {len(out)} items, {len(brands)} brands to {OUT.relative_to(ROOT)}')
+    with_img = sum(1 for o in out if o['image'])
+    print(f'Wrote {len(out)} items ({with_img} with photos), {len(brands)} brands to {OUT.relative_to(ROOT)}')
 
 
 if __name__ == '__main__':

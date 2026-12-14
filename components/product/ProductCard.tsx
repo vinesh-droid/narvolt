@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import type { Product } from '@/types/catalog';
 import { brandName } from '@/lib/catalog';
-import { PartNo, PhotoSlot, ProductPrice } from '@/components/ui/bits';
+import { PartNo, ProductThumb, ProductPrice } from '@/components/ui/bits';
 import { AddToQuoteButton } from '@/components/cart/AddToQuoteButton';
 import { StockPill } from '@/components/ui/StockPill';
 import { AddToCartButton } from '@/components/cart/AddToCartButton';
@@ -9,7 +9,7 @@ import { AddToCartButton } from '@/components/cart/AddToCartButton';
 export function ProductCard({ product }: { product: Product }) {
   return (
     <article className="card card-lift relative flex flex-col p-4">
-      <PhotoSlot className="aspect-[4/3] w-full" />
+      <ProductThumb product={product} label="Product photo" className="aspect-[4/3] w-full" />
       <p className="eyebrow mt-4">{brandName(product.brand)}</p>
       <h3 className="mt-1 font-sans text-[15px] font-semibold leading-snug">
         <Link href={`/p/${product.slug}`} className="hover:text-eyebrow">
