@@ -54,6 +54,15 @@ export interface Product {
   verified: boolean;
   /** Higher = shown in "Popular this week". */
   popularity?: number;
+  /** No sell price yet: shows "Price on request" and goes to a quote, not the cart. */
+  priceOnRequest?: boolean;
+  /** Selling unit from the sourcing list, e.g. "each", "pack", "100 m roll". */
+  unit?: string;
+  packQty?: number;
+  /** False when the manufacturer part number is still to be confirmed. */
+  hasPartNo?: boolean;
+  /** Master sourcing list line, e.g. NV-00123. */
+  lineId?: string;
 }
 
 export type FacetType = 'checkbox' | 'chips' | 'select';
@@ -78,42 +87,7 @@ export interface Brand {
   name: string;
   logo?: string;
   intro: string;
+  /** Shown in the home page brand grid. */
+  featured?: boolean;
   ranges: { name: string; desc: string; categorySlug: string }[];
-}
-
-export type PartStyle =
-  | 'module'
-  | 'busbar'
-  | 'drive'
-  | 'meter'
-  | 'mccb'
-  | 'network'
-  | 'terminals'
-  | 'duct'
-  | 'safety'
-  | 'psu'
-  | 'hmi'
-  | 'gland';
-
-export interface PanelPart {
-  label: string;
-  cat: string;
-  desc: string;
-  categorySlug: string;
-  /** Assembled position and size on the 760×560 stage. */
-  x: number;
-  y: number;
-  w: number;
-  h: number;
-  /** Offset applied when exploded. */
-  dx: number;
-  dy: number;
-  style: PartStyle;
-}
-
-export interface Panel {
-  id: 'switchboard' | 'motor-control' | 'automation';
-  name: string;
-  hint: string;
-  parts: PanelPart[];
 }

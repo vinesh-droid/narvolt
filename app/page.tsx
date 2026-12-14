@@ -2,7 +2,6 @@ import { Hero } from '@/components/home/Hero';
 import {
   AudienceCards,
   BrandGrid,
-  ExplorerPromo,
   GuideCards,
   PopularProducts,
   QuickOrderBand,
@@ -13,7 +12,6 @@ export default function Home() {
     <>
       <Hero />
       <AudienceCards />
-      <ExplorerPromo />
       <PopularProducts />
       <QuickOrderBand />
       <BrandGrid />

@@ -1,200 +1,281 @@
-import type { Category } from '@/types/catalog';
+import type { Category, Facet } from '@/types/catalog';
 
 const brandFacet = { key: 'brand', label: 'Brand', type: 'checkbox' } as const;
+/** Product type, from the "Subcategory" column of the master sourcing list. */
+const typeFacet = { key: 'type', label: 'Type', type: 'checkbox' } as const;
 
-/** Top-level groups (also the mega menu columns) and their subcategories. */
+const group = (slug: string, name: string, intro: string): Category => ({
+  slug,
+  name,
+  intro,
+  facets: [brandFacet, typeFacet],
+});
+
+const sub = (
+  slug: string,
+  name: string,
+  parentSlug: string,
+  extra: { intro?: string; guideSlug?: string; facets?: Facet[] } = {},
+): Category => ({
+  slug,
+  name,
+  parentSlug,
+  intro: extra.intro,
+  guideSlug: extra.guideSlug,
+  facets: [brandFacet, typeFacet, ...(extra.facets ?? [])],
+});
+
+/**
+ * Top-level groups (mega menu columns) and their categories. They follow the
+ * Group and Category columns of the master sourcing list; scripts/build_range.py
+ * maps each spreadsheet category to one of these slugs.
+ */
 export const categories: Category[] = [
-  // ── Protection & switching ──────────────────────────────────────────
-  {
-    slug: 'circuit-protection',
-    name: 'Protection & switching',
-    facets: [brandFacet],
-    intro:
-      'Breakers, RCDs, fuses, isolators and surge protection for distribution and control panels.',
-  },
-  {
-    slug: 'mcb',
-    name: 'MCBs',
-    parentSlug: 'circuit-protection',
+  group(
+    'circuit-protection',
+    'Circuit protection',
+    'Breakers, RCDs, fuses and surge protection for distribution and control panels.',
+  ),
+  sub('mcb', 'MCBs', 'circuit-protection', {
     guideSlug: 'mcb-rcbo-or-mccb',
     intro:
       'Miniature circuit breakers for final sub-circuits and control circuits. Filter by poles, rated current, trip curve and breaking capacity.',
     facets: [
-      brandFacet,
       { key: 'poles', label: 'Poles', type: 'chips' },
       { key: 'current', label: 'Rated current (In)', type: 'select' },
       { key: 'curve', label: 'Trip curve', type: 'chips' },
       { key: 'icn', label: 'Breaking capacity', type: 'chips' },
     ],
-  },
-  {
-    slug: 'rcbo-rcd',
-    name: 'RCBOs & RCDs',
-    parentSlug: 'circuit-protection',
+  }),
+  sub('rcbo-rcd', 'RCBOs & RCDs', 'circuit-protection', {
     guideSlug: 'mcb-rcbo-or-mccb',
-    intro: 'Combined overcurrent and earth-leakage protection for final sub-circuits.',
+    intro: 'Combined overcurrent and earth-leakage protection, and residual current devices.',
     facets: [
-      brandFacet,
       { key: 'current', label: 'Rated current (In)', type: 'select' },
       { key: 'sensitivity', label: 'Sensitivity', type: 'chips' },
       { key: 'rcdType', label: 'RCD type', type: 'chips' },
     ],
-  },
-  { slug: 'mccb', name: 'MCCBs', parentSlug: 'circuit-protection', facets: [brandFacet] },
-  { slug: 'acb', name: 'ACBs', parentSlug: 'circuit-protection', facets: [brandFacet] },
-  {
-    slug: 'fuses',
-    name: 'Fuses & fuse gear',
-    parentSlug: 'circuit-protection',
-    facets: [brandFacet],
-  },
-  {
-    slug: 'isolators',
-    name: 'Isolators & switches',
-    parentSlug: 'circuit-protection',
-    facets: [brandFacet],
-  },
-  {
-    slug: 'surge-protection',
-    name: 'Surge protection',
-    parentSlug: 'circuit-protection',
-    facets: [brandFacet],
-  },
+  }),
+  sub('mccb', 'MCCBs', 'circuit-protection', {
+    intro: 'Moulded case circuit breakers for mains, sub-mains and large feeders.',
+  }),
+  sub('acb', 'Air circuit breakers', 'circuit-protection'),
+  sub('fuses', 'Fuses & fuse holders', 'circuit-protection'),
+  sub('surge-protection', 'Surge protection', 'circuit-protection'),
 
-  // ── Motor control & drives ──────────────────────────────────────────
-  {
-    slug: 'motor-control',
-    name: 'Motor control & drives',
-    facets: [brandFacet],
-    intro: 'Contactors, motor protection, drives and soft starters for motor circuits.',
-  },
-  {
-    slug: 'contactors',
-    name: 'Contactors & overloads',
-    parentSlug: 'motor-control',
+  group(
+    'switching',
+    'Switching & isolation',
+    'Isolators, changeover switches and modular DIN-rail devices.',
+  ),
+  sub('isolators', 'Isolators', 'switching'),
+  sub('changeover', 'Changeover & transfer', 'switching'),
+  sub('switches', 'Switches', 'switching'),
+  sub('modular-din', 'Modular DIN devices', 'switching'),
+
+  group(
+    'motor-control',
+    'Motor control',
+    'Contactors, overloads, motor protection breakers, starters and soft starters.',
+  ),
+  sub('contactors', 'Contactors', 'motor-control', {
     intro: 'AC-3 rated contactors for motor switching. Check coil voltage before ordering.',
     facets: [
-      brandFacet,
       { key: 'current', label: 'AC-3 current', type: 'select' },
       { key: 'coil', label: 'Coil voltage', type: 'chips' },
     ],
-  },
-  {
-    slug: 'mpcb',
-    name: 'MPCBs',
-    parentSlug: 'motor-control',
+  }),
+  sub('overload-relays', 'Overload relays', 'motor-control'),
+  sub('mpcb', 'Motor protection breakers', 'motor-control', {
     intro: 'Motor protection circuit breakers with adjustable thermal setting and magnetic trip.',
-    facets: [brandFacet, { key: 'range', label: 'Setting range', type: 'select' }],
-  },
-  { slug: 'vsd', name: 'VSDs', parentSlug: 'motor-control', facets: [brandFacet] },
-  {
-    slug: 'soft-starters',
-    name: 'Soft starters',
-    parentSlug: 'motor-control',
-    facets: [brandFacet],
-  },
-  {
-    slug: 'servo-motion',
-    name: 'Servo & motion',
-    parentSlug: 'motor-control',
-    facets: [brandFacet],
-  },
-  { slug: 'motors', name: 'Motors & gearboxes', parentSlug: 'motor-control', facets: [brandFacet] },
+    facets: [{ key: 'range', label: 'Setting range', type: 'select' }],
+  }),
+  sub('starters', 'Starters', 'motor-control'),
+  sub('soft-starters', 'Soft starters', 'motor-control'),
+  sub('monitoring-relays', 'Monitoring relays', 'motor-control'),
 
-  // ── Automation & control ────────────────────────────────────────────
-  {
-    slug: 'automation',
-    name: 'Automation & control',
-    facets: [brandFacet],
-    intro: 'Controllers, I/O, networking, sensing and safety for machines and process plant.',
-  },
-  { slug: 'plc-io', name: 'PLCs & I/O', parentSlug: 'automation', facets: [brandFacet] },
-  { slug: 'hmi', name: 'HMIs & industrial PCs', parentSlug: 'automation', facets: [brandFacet] },
-  {
-    slug: 'networking',
-    name: 'Industrial networking',
-    parentSlug: 'automation',
-    facets: [brandFacet],
-  },
-  { slug: 'sensors', name: 'Sensors & IO-Link', parentSlug: 'automation', facets: [brandFacet] },
-  {
-    slug: 'machine-safety',
-    name: 'Machine safety',
-    parentSlug: 'automation',
-    facets: [brandFacet],
-  },
-  {
-    slug: 'relays-timers',
-    name: 'Relays, timers & monitoring',
-    parentSlug: 'automation',
-    intro: 'Plug-in and slim interface relays for control circuits.',
+  group('drives-motors', 'Drives & motors', 'Variable speed drives, motors and servo systems.'),
+  sub('vsd', 'Variable speed drives', 'drives-motors'),
+  sub('motors', 'Electric motors', 'drives-motors'),
+  sub('servo-motion', 'Servo & motion', 'drives-motors'),
+
+  group('control-relays', 'Control & relays', 'Relays, timers, counters and process controllers.'),
+  sub('relays-timers', 'Relays', 'control-relays', {
+    intro: 'Plug-in, slim interface and solid state relays for control circuits.',
     facets: [
-      brandFacet,
       { key: 'coil', label: 'Coil voltage', type: 'chips' },
       { key: 'contacts', label: 'Contacts', type: 'chips' },
     ],
-  },
-  { slug: 'pneumatics', name: 'Pneumatics', parentSlug: 'automation', facets: [brandFacet] },
+  }),
+  sub('timers-counters', 'Timers & counters', 'control-relays'),
+  sub('process-control', 'Process control', 'control-relays'),
 
-  // ── Panel build ─────────────────────────────────────────────────────
-  {
-    slug: 'panel-build',
-    name: 'Panel build',
-    facets: [brandFacet],
-    intro: 'Everything that goes into the enclosure around the control gear.',
-  },
-  {
-    slug: 'enclosures',
-    name: 'Enclosures & climate',
-    parentSlug: 'panel-build',
-    facets: [brandFacet],
-  },
-  {
-    slug: 'terminals',
-    name: 'Terminals & DIN rail',
-    parentSlug: 'panel-build',
-    intro: 'Screw and push-in terminal blocks, earth terminals and accessories.',
-    facets: [
-      brandFacet,
-      { key: 'csa', label: 'Cross-section', type: 'chips' },
-      { key: 'kind', label: 'Type', type: 'chips' },
-    ],
-  },
-  {
-    slug: 'power-supplies',
-    name: 'Power supplies',
-    parentSlug: 'panel-build',
+  group('automation', 'Automation', 'PLCs, HMIs and industrial PCs.'),
+  sub('plc-io', 'PLCs & logic controllers', 'automation'),
+  sub('hmi', 'HMIs', 'automation'),
+  sub('industrial-pcs', 'Industrial PCs & IIoT', 'automation'),
+  sub('networking', 'Industrial networking', 'automation'),
+
+  group('sensors-safety', 'Sensors & safety', 'Sensing, IO-Link and machine safety.'),
+  sub('proximity-sensors', 'Proximity sensors', 'sensors-safety'),
+  sub('photoelectric-sensors', 'Photoelectric sensors', 'sensors-safety'),
+  sub('specialty-sensors', 'Specialty sensors', 'sensors-safety'),
+  sub('process-sensors', 'Process sensors', 'sensors-safety'),
+  sub('sensor-cables', 'Sensor cables & IO-Link', 'sensors-safety'),
+  sub('machine-safety', 'Machine safety', 'sensors-safety'),
+
+  group('power', 'Power supplies', 'DIN-rail power supplies, control transformers and UPS.'),
+  sub('power-supplies', 'DIN rail power supplies', 'power', {
     intro: 'DIN-rail switch-mode power supplies for 24 V DC control circuits.',
     facets: [
-      brandFacet,
       { key: 'power', label: 'Output power', type: 'select' },
       { key: 'voltage', label: 'Output voltage', type: 'chips' },
     ],
-  },
-  {
-    slug: 'pilot-devices',
-    name: 'Pilot devices & signalling',
-    parentSlug: 'panel-build',
-    facets: [brandFacet],
-  },
-  {
-    slug: 'cable-glands-duct',
-    name: 'Cable, glands & duct',
-    parentSlug: 'panel-build',
-    facets: [brandFacet],
-  },
-  {
-    slug: 'metering',
-    name: 'Metering & power quality',
-    parentSlug: 'panel-build',
-    facets: [brandFacet],
-  },
+  }),
+  sub('control-transformers', 'Control transformers', 'power'),
+  sub('ups', 'UPS', 'power'),
+
+  group('terminals-wiring', 'Terminals & wiring', 'Terminal blocks, ferrules and lugs.'),
+  sub('terminals', 'Terminal blocks', 'terminals-wiring', {
+    intro: 'Screw, push-in and spring terminal blocks, earth terminals and accessories.',
+    facets: [
+      { key: 'csa', label: 'Cross-section', type: 'chips' },
+      { key: 'kind', label: 'Terminal type', type: 'chips' },
+    ],
+  }),
+  sub('ferrules-lugs', 'Ferrules & lugs', 'terminals-wiring'),
+
+  group('enclosures-climate', 'Enclosures & climate', 'Enclosures, accessories and cooling.'),
+  sub('enclosures', 'Enclosures', 'enclosures-climate'),
+  sub('enclosure-accessories', 'Enclosure accessories', 'enclosures-climate'),
+  sub('climate-control', 'Climate control', 'enclosures-climate'),
+
+  group('cable-management', 'Cable & management', 'Cable, duct, ties and glands.'),
+  sub('cable', 'Cable', 'cable-management'),
+  sub('duct-ties', 'Duct, ties & marking', 'cable-management'),
+  sub('cable-glands', 'Cable glands', 'cable-management'),
+
+  group('metering', 'Metering & power quality', 'Meters, CTs and power factor correction.'),
+  sub('energy-meters', 'Energy & power meters', 'metering'),
+  sub('current-transformers', 'Current transformers', 'metering'),
+  sub('power-factor', 'Power factor correction', 'metering'),
+
+  group('signalling', 'Signalling & pilot devices', '22 mm pushbuttons, lights and signal towers.'),
+  sub('pilot-devices', 'Pilot devices 22 mm', 'signalling'),
+  sub('signal-towers', 'Signal towers & beacons', 'signalling'),
+
+  group(
+    'tools-consumables',
+    'Tools & consumables',
+    'Panel build and test tools, and workshop consumables.',
+  ),
+  sub('tools', 'Tools', 'tools-consumables'),
+  sub('consumables', 'Consumables', 'tools-consumables'),
+  sub('fixings-hand-tools', 'Fixings & hand tools', 'tools-consumables'),
+
+  // ── Contractor ranges ───────────────────────────────────────────────
+  group(
+    'power-points-switches',
+    'Power points & switches',
+    'Power points, switches, dimmers and weatherproof outlets from Clipsal, HPM, Hager and more.',
+  ),
+  sub('power-points', 'Power points', 'power-points-switches'),
+  sub('switches-dimmers', 'Switches & dimmers', 'power-points-switches'),
+  sub('weatherproof', 'Weatherproof', 'power-points-switches'),
+
+  group(
+    'lighting',
+    'Lighting',
+    'LED downlights, battens, floodlights, exit and emergency, sensors and globes.',
+  ),
+  sub('downlights', 'Downlights', 'lighting'),
+  sub('battens-highbays', 'Battens & highbays', 'lighting'),
+  sub('floodlights-outdoor', 'Floodlights & outdoor', 'lighting'),
+  sub('exit-emergency', 'Exit & emergency', 'lighting'),
+  sub('ceiling-wall-lights', 'Ceiling & wall lights', 'lighting'),
+  sub('lighting-sensors', 'Sensors & PE cells', 'lighting'),
+  sub('strip-lights', 'Strip lights & drivers', 'lighting'),
+  sub('lamps-globes', 'Lamps & globes', 'lighting'),
+
+  group(
+    'building-cable',
+    'Building cable',
+    'TPS, building wire, data and coax cable, joints and connectors.',
+  ),
+  sub('tps-building-wire', 'TPS & building wire', 'building-cable'),
+  sub('data-coax-cable', 'Data, coax & security cable', 'building-cable'),
+  sub('joints-connectors', 'Joints, lugs & connectors', 'building-cable'),
+
+  group(
+    'conduit-fittings-group',
+    'Conduit & fittings',
+    'Rigid and corrugated conduit, fittings, glue and surface duct.',
+  ),
+  sub('conduit', 'Rigid & corrugated conduit', 'conduit-fittings-group'),
+  sub('conduit-fittings', 'Conduit fittings', 'conduit-fittings-group'),
+
+  group(
+    'fans-ventilation',
+    'Fans, ventilation & A/C',
+    'Ceiling fans, exhaust fans, bathroom heaters and split system install gear.',
+  ),
+  sub('ceiling-fans', 'Ceiling fans', 'fans-ventilation'),
+  sub('exhaust-fans', 'Exhaust fans & heaters', 'fans-ventilation'),
+  sub('air-conditioning', 'Air conditioning install', 'fans-ventilation'),
+
+  group(
+    'tv-data-phone',
+    'TV, data & phone',
+    'Data and TV outlets, patch leads, cabinets, antennas and amplifiers.',
+  ),
+  sub('data-tv-outlets', 'Data & TV outlets', 'tv-data-phone'),
+  sub('patch-leads', 'Patch leads & connectors', 'tv-data-phone'),
+  sub('antennas', 'Antennas & amplifiers', 'tv-data-phone'),
+
+  group(
+    'accessories',
+    'Electrical accessories',
+    'Smoke alarms, wiring accessories, tapes, ties and sundries.',
+  ),
+  sub('smoke-alarms', 'Smoke alarms', 'accessories'),
+  sub('wiring-accessories', 'Wiring accessories', 'accessories'),
+  sub('sundries', 'Tapes, ties & sundries', 'accessories'),
+
+  group(
+    'switchboards',
+    'Switchboards & meter boxes',
+    'Distribution boards, weatherproof enclosures, meter boxes and mains gear.',
+  ),
+  sub('distribution-boards', 'Distribution boards', 'switchboards'),
+  sub('meter-boxes', 'Meter boxes & mains', 'switchboards'),
+
+  group('solar-ev', 'Solar & EV', 'PV isolators, MC4 connectors, solar cable and EV chargers.'),
+  sub('pv-isolation', 'PV isolation & protection', 'solar-ev'),
+  sub('solar-accessories', 'Solar accessories', 'solar-ev'),
+  sub('ev-charging', 'EV charging', 'solar-ev'),
+
+  group('safety', 'Safety equipment', 'Insulated gloves, arc flash, lockout and PPE.'),
+  sub('ppe-lockout', 'PPE & lockout', 'safety'),
 ];
 
-/** Mega menu column order. */
+/** Mega menu order. */
+const contractorGroups = [
+  'power-points-switches',
+  'lighting',
+  'building-cable',
+  'conduit-fittings-group',
+  'fans-ventilation',
+  'tv-data-phone',
+  'accessories',
+  'switchboards',
+  'solar-ev',
+  'safety',
+];
+
+/** Mega menu order: contractor ranges first, then industrial. */
 export const menuGroups = [
-  'circuit-protection',
-  'motor-control',
-  'automation',
-  'panel-build',
-] as const;
+  ...contractorGroups,
+  ...categories
+    .filter((c) => !c.parentSlug && !contractorGroups.includes(c.slug))
+    .map((c) => c.slug),
+];

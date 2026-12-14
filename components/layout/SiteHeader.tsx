@@ -10,7 +10,6 @@ import { MobileNav } from './MobileNav';
 const links = [
   { label: 'Brands', href: '/brands' },
   { label: 'Quick order', href: '/quick-order' },
-  { label: 'Explore a panel', href: '/explore' },
   { label: 'Selection guides', href: '/guides' },
 ];
 

@@ -3,21 +3,49 @@
  * To move to Shopify B2B, BigCommerce B2B or another API, re-implement these
  * functions (make them async if needed) and leave the rest of the app alone.
  */
-import { products } from '@/data/products';
+import { products as seedProducts } from '@/data/products';
 import { categories, menuGroups } from '@/data/categories';
-import { brands } from '@/data/brands';
+import { brands as brandPages } from '@/data/brands';
 import type { Brand, Category, Product } from '@/types/catalog';
+import { normalisePart } from './part-number';
+import { rangeBrands, rangeProducts } from './range';
+
+/** Priced sample products first, then the full range (skipping parts already listed). */
+const products: Product[] = (() => {
+  const seen = new Set(seedProducts.map((p) => normalisePart(p.mfrPartNo)));
+  const range = rangeProducts().filter(
+    (p) => !p.hasPartNo || !seen.has(normalisePart(p.mfrPartNo)),
+  );
+  return [...seedProducts, ...range];
+})();
+
+const bySlug = new Map(products.map((p) => [p.slug, p]));
+const byId = new Map(products.map((p) => [p.id, p]));
+
+/** Brand pages from data/brands.ts, plus every other brand in the range. */
+const brands: Brand[] = [
+  ...brandPages.map((b) => ({ ...b, featured: true })),
+  ...rangeBrands()
+    .filter((rb) => !brandPages.some((b) => b.slug === rb.slug))
+    .map((rb) => ({
+      slug: rb.slug,
+      name: rb.name,
+      intro: `${rb.name} products in our range. Ask us for pricing and availability.`,
+      ranges: [],
+      featured: false,
+    })),
+].sort((a, z) => a.name.localeCompare(z.name));
 
 export function allProducts(): Product[] {
   return products;
 }
 
 export function getProductBySlug(slug: string): Product | undefined {
-  return products.find((p) => p.slug === slug);
+  return bySlug.get(slug);
 }
 
 export function getProductById(id: string): Product | undefined {
-  return products.find((p) => p.id === id);
+  return byId.get(id);
 }
 
 export function getProductsByIds(ids: string[]): Product[] {

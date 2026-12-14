@@ -83,44 +83,6 @@ export function AudienceCards() {
   );
 }
 
-export function ExplorerPromo() {
-  return (
-    <section className="container-nv mt-16">
-      <Reveal>
-        <div className="grid items-center gap-8 rounded-panel bg-ink p-8 text-white md:grid-cols-[1.3fr_1fr] md:p-12">
-          <div>
-            <p className="eyebrow !text-signal">Panel explorer</p>
-            <h2 className="mt-3 text-[32px] leading-tight tracking-[-1px]">
-              See inside a switchboard. Shop every part.
-            </h2>
-            <p className="mt-3 max-w-[520px] text-on-dark">
-              Explode a switchboard, motor control panel or automation panel and click any component
-              to see what it does and where to buy it.
-            </p>
-            <LinkButton href="/explore" size="lg" className="mt-6">
-              Explore a panel <ArrowRight size={16} aria-hidden="true" />
-            </LinkButton>
-          </div>
-          <ul
-            className="grid grid-cols-2 gap-2 font-mono text-[13px] text-on-dark"
-            aria-label="Panels you can explore"
-          >
-            {['Switchboard', 'Motor control panel', 'Automation panel', '30 parts to explore'].map(
-              (t, i) => (
-                <li key={t} className="rounded-ctl border border-white/10 p-4">
-                  <span className="text-signal">{String(i + 1).padStart(2, '0')}</span>
-                  <br />
-                  {t}
-                </li>
-              ),
-            )}
-          </ul>
-        </div>
-      </Reveal>
-    </section>
-  );
-}
-
 export function PopularProducts() {
   return (
     <section className="container-nv mt-16">
@@ -194,16 +156,18 @@ export function BrandGrid() {
           link={{ href: '/brands', label: 'All brands' }}
         />
         <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
-          {allBrands().map((b) => (
-            <li key={b.slug}>
-              <Link
-                href={`/brands/${b.slug}`}
-                className="card card-lift flex min-h-[88px] items-center justify-center p-4 text-center font-display text-lg font-bold tracking-[-0.5px] hover:text-eyebrow"
-              >
-                {b.name}
-              </Link>
-            </li>
-          ))}
+          {allBrands()
+            .filter((b) => b.featured)
+            .map((b) => (
+              <li key={b.slug}>
+                <Link
+                  href={`/brands/${b.slug}`}
+                  className="card card-lift flex min-h-[88px] items-center justify-center p-4 text-center font-display text-lg font-bold tracking-[-0.5px] hover:text-eyebrow"
+                >
+                  {b.name}
+                </Link>
+              </li>
+            ))}
         </ul>
       </Reveal>
     </section>

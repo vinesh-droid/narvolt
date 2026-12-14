@@ -50,15 +50,22 @@ function matches(product: Product, state: FilterState, skipKey?: string): boolea
 const stockQty = (p: Product) =>
   p.stock.reduce((s, l) => s + (l.location === 'Warehouse' ? l.qty : 0), 0);
 
+const poa = (p: Product) => (p.priceOnRequest ? 1 : 0);
+
 export function applyFilters(products: Product[], state: FilterState): Product[] {
   const out = products.filter((p) => matches(p, state));
   switch (state.sort) {
+    // "Price on request" items always sort after priced ones
     case 'price-asc':
-      return out.sort((a, z) => a.price - z.price);
+      return out.sort((a, z) => poa(a) - poa(z) || a.price - z.price);
     case 'price-desc':
-      return out.sort((a, z) => z.price - a.price);
+      return out.sort((a, z) => poa(a) - poa(z) || z.price - a.price);
     case 'part':
-      return out.sort((a, z) => a.mfrPartNo.localeCompare(z.mfrPartNo));
+      return out.sort(
+        (a, z) =>
+          Number(a.hasPartNo === false) - Number(z.hasPartNo === false) ||
+          a.mfrPartNo.localeCompare(z.mfrPartNo),
+      );
     case 'stock':
       return out.sort((a, z) => stockQty(z) - stockQty(a));
     default:

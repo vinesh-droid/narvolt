@@ -98,7 +98,11 @@ export function QuickOrder({ initialLines }: { initialLines?: string }) {
   };
 
   const sendToQuote = (list: MatchedRow[]) => {
-    addQuotes(list.map((r) => ({ partText: r.part, qty: r.qty })));
+    addQuotes(
+      list.map((r) =>
+        r.quoteOnly ? { productId: r.quoteOnly.id, qty: r.qty } : { partText: r.part, qty: r.qty },
+      ),
+    );
     setQuoted((s) => new Set([...s, ...list.map((r) => r.line)]));
     say(`Sent ${list.length} ${list.length === 1 ? 'line' : 'lines'} to your quote list`);
   };
@@ -234,7 +238,7 @@ export function QuickOrder({ initialLines }: { initialLines?: string }) {
                     key={r.line}
                     className={clsx(
                       'border-b border-line last:border-0',
-                      r.product ? 'hover:bg-row-hover' : 'bg-err-bg',
+                      r.product ? 'hover:bg-row-hover' : r.quoteOnly ? 'bg-lead-bg' : 'bg-err-bg',
                     )}
                   >
                     <td className="price px-4 py-3 text-steel">{r.line}</td>
@@ -251,6 +255,17 @@ export function QuickOrder({ initialLines }: { initialLines?: string }) {
                           <br />
                           <PartNo>{r.product.mfrPartNo}</PartNo>{' '}
                           <span className="text-xs text-steel">{brandName(r.product.brand)}</span>
+                        </>
+                      ) : r.quoteOnly ? (
+                        <>
+                          <Link
+                            href={`/p/${r.quoteOnly.slug}`}
+                            className="font-semibold hover:text-eyebrow"
+                          >
+                            {r.quoteOnly.title}
+                          </Link>
+                          <br />
+                          <Pill tone="lead-time">Price on request</Pill>
                         </>
                       ) : (
                         <>
@@ -306,7 +321,7 @@ export function QuickOrder({ initialLines }: { initialLines?: string }) {
                 disabled={unmatched.every((r) => quoted.has(r.line))}
               >
                 <FileText size={16} aria-hidden="true" />
-                Send unmatched to quote
+                Send the rest to quote
               </Button>
             )}
           </div>

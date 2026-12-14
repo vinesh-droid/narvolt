@@ -6,7 +6,9 @@ export const contentType = 'image/png';
 export const alt = 'Narvolt product';
 
 export function generateStaticParams() {
-  return allProducts().map((p) => ({ slug: p.slug }));
+  return allProducts()
+    .filter((p) => !p.lineId)
+    .map((p) => ({ slug: p.slug }));
 }
 
 export default async function OgImage({ params }: { params: Promise<{ slug: string }> }) {
