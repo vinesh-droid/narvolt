@@ -2,15 +2,14 @@ import clsx from 'clsx';
 import Link from 'next/link';
 import type { ComponentProps } from 'react';
 
-type Variant = 'primary' | 'accent' | 'dark' | 'outline' | 'ghost' | 'outline-dark';
+type Variant = 'primary' | 'dark' | 'outline' | 'ghost' | 'outline-dark';
 type Size = 'md' | 'lg' | 'sm';
 
 const base =
   'inline-flex items-center justify-center gap-2 rounded-ctl font-semibold transition duration-fast ease-out active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 select-none';
 
 const variants: Record<Variant, string> = {
-  primary: 'bg-brand text-white hover:bg-brand-dark',
-  accent: 'bg-signal text-ink hover:brightness-110',
+  primary: 'bg-signal text-ink hover:brightness-110',
   dark: 'bg-ink text-white hover:bg-[#1a2333]',
   outline: 'border border-line bg-white text-ink hover:border-ink',
   'outline-dark': 'border border-white/25 text-white hover:border-white hover:bg-white/5',

@@ -12,8 +12,6 @@ export default {
       colors: {
         ink: { DEFAULT: rgb('c-ink'), deep: v('c-ink-deep') },
         signal: rgb('c-signal'),
-        brand: { DEFAULT: rgb('c-brand'), dark: v('c-brand-dark'), soft: v('c-brand-soft') },
-        sale: v('c-sale'),
         paper: v('c-paper'),
         card: v('c-card'),
         line: rgb('c-line'),

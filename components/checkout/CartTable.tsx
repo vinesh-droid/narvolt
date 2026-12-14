@@ -6,8 +6,7 @@ import { useUi } from '@/store/ui';
 import { brandName, getProductById } from '@/lib/catalog';
 import { lineTotal, unitPrice } from '@/lib/pricing';
 import { formatAUD } from '@/lib/money';
-import { PartNo } from '@/components/ui/bits';
-import { ProductImage } from '@/components/product/ProductImage';
+import { PartNo, PhotoSlot } from '@/components/ui/bits';
 import { QtyStepper } from '@/components/ui/QtyStepper';
 import { StockPill } from '@/components/ui/StockPill';
 
@@ -27,11 +26,7 @@ export function CartTable() {
             key={l.productId}
             className="grid gap-4 p-4 sm:grid-cols-[64px_1fr_auto_auto] sm:items-center"
           >
-            <ProductImage
-              product={p}
-              iconSize={26}
-              className="hidden h-16 w-16 rounded-ctl sm:flex"
-            />
+            <PhotoSlot label="Photo" className="hidden h-16 w-16 !text-[9px] sm:flex" />
             <div className="min-w-0">
               <p className="eyebrow">{brandName(p.brand)}</p>
               <Link href={`/p/${p.slug}`} className="font-semibold leading-snug hover:text-eyebrow">

@@ -1,8 +1,7 @@
 'use client';
 import { Drawer } from '@/components/ui/Drawer';
 import { LinkButton, Button } from '@/components/ui/Button';
-import { PartNo, Price } from '@/components/ui/bits';
-import { ProductImage } from '@/components/product/ProductImage';
+import { PartNo, Price, PhotoSlot } from '@/components/ui/bits';
 import { getProductById, brandName } from '@/lib/catalog';
 import { lineTotal } from '@/lib/pricing';
 import { formatAUD } from '@/lib/money';
@@ -27,11 +26,7 @@ export function MiniCartDrawer() {
       <div className="flex h-full flex-col p-5">
         {product && last && (
           <div className="flex gap-4 rounded-card border border-line p-4">
-            <ProductImage
-              product={product}
-              iconSize={30}
-              className="h-20 w-20 shrink-0 rounded-ctl"
-            />
+            <PhotoSlot label="Photo" className="h-20 w-20 shrink-0" />
             <div className="min-w-0">
               <p className="eyebrow">{brandName(product.brand)}</p>
               <p className="font-semibold leading-snug">{product.title}</p>

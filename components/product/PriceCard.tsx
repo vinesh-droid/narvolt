@@ -8,7 +8,7 @@ import { AddToCartButton } from '@/components/cart/AddToCartButton';
 import { Button } from '@/components/ui/Button';
 import { StockPill } from '@/components/ui/StockPill';
 import { breakLabels, lineTotal, unitPrice } from '@/lib/pricing';
-import { formatAUD, gstOn } from '@/lib/money';
+import { formatAUD } from '@/lib/money';
 import { leadTimeText, stockAt } from '@/lib/stock';
 import { site } from '@/lib/site';
 import { useQuote } from '@/store/quote';
@@ -30,15 +30,12 @@ export function PriceCard({ product }: { product: Product }) {
   return (
     <div className="card p-5 sm:p-6">
       <div className="flex flex-wrap items-baseline justify-between gap-2">
-        <div>
-          <p>
-            <span className="price font-display text-[34px] font-bold tracking-[-1px]">
-              {formatAUD(unit + gstOn(unit))}
-            </span>
-            <span className="ml-1.5 text-sm text-steel">each inc GST</span>
-          </p>
-          <p className="price text-sm text-steel">{formatAUD(unit)} ex GST</p>
-        </div>
+        <p>
+          <span className="price font-display text-[34px] font-bold tracking-[-1px]">
+            {formatAUD(unit)}
+          </span>
+          <span className="ml-1.5 text-sm text-steel">each ex GST</span>
+        </p>
         <StockPill product={product} />
       </div>
 

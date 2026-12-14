@@ -1,66 +1,64 @@
 import Link from 'next/link';
-import { Phone, User } from 'lucide-react';
+import { User } from 'lucide-react';
 import { Logo } from '@/components/brand/Logo';
 import { CartButton } from '@/components/cart/CartButton';
-import { SearchCombobox } from '@/components/search/SearchCombobox';
 import { categoryHref, menu } from '@/lib/catalog';
-import { site } from '@/lib/site';
-import { CategoryBar } from './CategoryBar';
+import { HeaderSearch } from './HeaderSearch';
+import { MegaMenu, type MenuGroup } from './MegaMenu';
 import { MobileNav } from './MobileNav';
 
-const mobileLinks = [
+const links = [
   { label: 'Brands', href: '/brands' },
   { label: 'Quick order', href: '/quick-order' },
-  { label: 'Buying guides', href: '/guides' },
-  { label: 'Sign in', href: '/trade-account' },
-  { label: 'Contact', href: '/contact' },
+  { label: 'Selection guides', href: '/guides' },
 ];
 
 export function SiteHeader() {
-  const groups = menu().map(({ group, children }) => ({
-    slug: group.slug,
+  const groups: MenuGroup[] = menu().map(({ group, children }) => ({
     name: group.name,
     href: categoryHref(group.slug),
     children: children.map((c) => ({ name: c.name, href: categoryHref(c.slug) })),
   }));
 
   return (
-    <header className="sticky top-0 z-30 bg-white shadow-[0_1px_0_rgb(var(--c-line-rgb))]">
-      <div className="container-nv flex min-h-[76px] flex-wrap items-center gap-x-4 gap-y-2 py-3 lg:flex-nowrap">
-        <MobileNav groups={groups} links={mobileLinks} />
-        <Link href="/" aria-label="narvolt electrical, home" className="shrink-0 rounded-ctl">
-          <Logo variant="light" />
-        </Link>
-        <SearchCombobox
-          variant="header"
-          className="order-last w-full lg:order-none lg:mx-6 lg:max-w-[640px] lg:flex-1"
+    <header className="sticky top-0 z-30 bg-ink">
+      <div className="container-nv flex min-h-[68px] items-center gap-3">
+        <MobileNav
+          groups={groups}
+          links={[
+            ...links,
+            { label: 'Sign in', href: '/trade-account' },
+            { label: 'Contact', href: '/contact' },
+          ]}
         />
-        <div className="ml-auto flex items-center gap-1">
-          <a
-            href="tel:"
-            className="hidden min-h-tap items-center gap-2.5 rounded-ctl px-3 hover:bg-brand-soft xl:flex"
-          >
-            <Phone size={22} aria-hidden="true" className="text-brand" />
-            <span className="flex flex-col leading-tight">
-              <span className="text-xs text-steel">Talk to a person</span>
-              <span className="text-[15px] font-bold">{site.phone}</span>
-            </span>
-          </a>
+        <Link href="/" aria-label="narvolt electrical, home" className="shrink-0 rounded-ctl">
+          <Logo variant="dark" />
+        </Link>
+        <nav aria-label="Main" className="ml-4 hidden items-center lg:flex">
+          <MegaMenu groups={groups} />
+          {links.map((l) => (
+            <Link
+              key={l.href}
+              href={l.href}
+              className="inline-flex min-h-tap items-center whitespace-nowrap rounded-ctl px-3 text-[15px] font-medium text-on-dark hover:bg-white/10 hover:text-white"
+            >
+              {l.label}
+            </Link>
+          ))}
+        </nav>
+        <div className="ml-auto flex flex-1 items-center justify-end gap-1">
+          <HeaderSearch />
+          <span aria-hidden="true" className="mx-2 hidden h-6 w-px bg-white/15 lg:block" />
           <Link
             href="/trade-account"
-            className="flex min-h-tap items-center gap-2.5 rounded-ctl px-3 hover:bg-brand-soft"
+            className="hidden min-h-tap items-center gap-2 rounded-ctl px-3 text-[15px] font-medium text-on-dark hover:bg-white/10 hover:text-white sm:inline-flex"
           >
-            <User size={22} aria-hidden="true" className="text-brand" />
-            <span className="hidden flex-col leading-tight sm:flex">
-              <span className="text-xs text-steel">Sign in or</span>
-              <span className="text-[15px] font-bold">Trade account</span>
-            </span>
-            <span className="sr-only sm:hidden">Sign in</span>
+            <User size={18} aria-hidden="true" />
+            Sign in
           </Link>
           <CartButton />
         </div>
       </div>
-      <CategoryBar groups={groups} />
     </header>
   );
 }

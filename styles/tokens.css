@@ -4,25 +4,20 @@
   /* Colour */
   --c-ink: #0b1220; /* dark surfaces, primary text */
   --c-ink-deep: #05080f; /* utility bar, footer */
-  --c-brand: #0b57c4; /* shop blue: nav bar, buttons, links */
-  --c-brand-dark: #083f8f;
-  --c-brand-soft: #e8f0fc;
-  --c-sale: #d92d20; /* deal badges */
-  --c-signal: #ffb020; /* accents: cart count, highlights */
-  --c-paper: #f4f6f9; /* page background */
+  --c-signal: #ffb020; /* primary buttons and accents ONLY */
+  --c-paper: #f7f8fa; /* page background */
   --c-card: #ffffff;
   --c-line: #e2e8f0;
   --c-steel: #475569; /* secondary text */
   --c-on-dark: #cbd5e1; /* text on dark */
-  --c-eyebrow: #0b57c4; /* eyebrows, link hover (matches brand blue) */
-  --c-row-hover: #eef4fd;
+  --c-eyebrow: #b45309; /* eyebrows, link hover */
+  --c-row-hover: #fffbeb;
 
   /* RGB channels of the colours above, so Tailwind opacity classes work (e.g. bg-ink/5). Keep in sync. */
   --c-ink-rgb: 11 18 32;
   --c-steel-rgb: 71 85 105;
   --c-line-rgb: 226 232 240;
   --c-signal-rgb: 255 176 32;
-  --c-brand-rgb: 11 87 196;
 
   /* Status pills */
   --c-ok-fg: #166534;
@@ -35,10 +30,10 @@
   --c-err-bg: #fee2e2;
 
   /* Shape and layout */
-  --r-card: 8px;
-  --r-ctl: 6px;
+  --r-card: 14px;
+  --r-ctl: 10px;
   --r-pill: 999px;
-  --r-panel: 12px;
+  --r-panel: 20px;
   --max-w: 1320px;
   --gutter: 24px;
   --tap: 44px;

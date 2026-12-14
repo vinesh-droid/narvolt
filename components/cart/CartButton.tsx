@@ -11,7 +11,7 @@ export function CartButton() {
   return (
     <Link
       href="/cart"
-      className="relative inline-flex min-h-tap items-center gap-2 rounded-ctl bg-brand px-4 text-[15px] font-semibold text-white hover:bg-brand-dark"
+      className="relative inline-flex min-h-tap items-center gap-2 rounded-ctl px-3 text-[15px] font-semibold text-white hover:bg-white/10"
       aria-label={`Cart, ${n} ${n === 1 ? 'line' : 'lines'}`}
     >
       <ShoppingCart size={20} aria-hidden="true" />

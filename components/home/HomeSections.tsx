@@ -1,20 +1,28 @@
 import Link from 'next/link';
-import { ArrowRight, BadgeCheck, Headset, Truck, Wallet } from 'lucide-react';
+import { ArrowRight, Building2, Factory, HardHat, Wrench } from 'lucide-react';
+import { LinkButton } from '@/components/ui/Button';
+import { Reveal } from '@/components/ui/Reveal';
 import { ProductCard } from '@/components/product/ProductCard';
-import { allBrands, categoryHref, menu, popularProducts } from '@/lib/catalog';
-import { categoryIcon } from '@/lib/category-icons';
+import { allBrands, popularProducts } from '@/lib/catalog';
 import { guides } from '@/lib/guides';
-import { site } from '@/lib/site';
 
-function SectionHead({ title, link }: { title: string; link?: { href: string; label: string } }) {
+function SectionHead({
+  eyebrow,
+  title,
+  link,
+}: {
+  eyebrow: string;
+  title: string;
+  link?: { href: string; label: string };
+}) {
   return (
-    <div className="mb-5 flex flex-wrap items-end justify-between gap-3 border-b border-line pb-3">
-      <h2 className="text-[26px] tracking-[-0.6px]">{title}</h2>
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+      <div>
+        <p className="eyebrow">{eyebrow}</p>
+        <h2 className="mt-2 text-[30px] tracking-[-0.8px]">{title}</h2>
+      </div>
       {link && (
-        <Link
-          href={link.href}
-          className="inline-flex items-center gap-1 text-sm font-semibold text-brand hover:underline"
-        >
+        <Link href={link.href} className="link inline-flex items-center gap-1 text-sm">
           {link.label} <ArrowRight size={14} aria-hidden="true" />
         </Link>
       )}
@@ -22,177 +30,173 @@ function SectionHead({ title, link }: { title: string; link?: { href: string; la
   );
 }
 
-const promises = [
-  { icon: Truck, title: 'Fast dispatch', text: `Order by ${site.cutOff}, sent same day` },
-  { icon: Wallet, title: 'Trade pricing', text: '30-day accounts for businesses' },
-  { icon: BadgeCheck, title: 'Genuine stock', text: 'Straight from the manufacturers' },
-  { icon: Headset, title: 'Real people', text: `Call us on ${site.phone}` },
+const audiences = [
+  {
+    icon: Building2,
+    title: 'Panel builders',
+    text: 'Paste or upload a BOM, check stock line by line, and order the lot in one go.',
+    href: '/quick-order',
+    cta: 'Upload a BOM',
+  },
+  {
+    icon: Wrench,
+    title: 'Maintenance engineers',
+    text: 'Search the exact manufacturer part number and see what is on our shelf right now.',
+    href: '/search',
+    cta: 'Find a replacement',
+  },
+  {
+    icon: HardHat,
+    title: 'Electrical contractors',
+    text: 'Order from site on your phone. Pick up from our warehouse or have it sent to the job.',
+    href: '/contact#delivery',
+    cta: 'Delivery & pickup',
+  },
+  {
+    icon: Factory,
+    title: 'OEMs & machine builders',
+    text: 'Saved job lists, approved brands and volume pricing on repeat orders.',
+    href: '/trade-account',
+    cta: 'Open a trade account',
+  },
 ];
 
-export function PromiseStrip() {
+export function AudienceCards() {
   return (
-    <section aria-label="Why buy from us" className="container-nv mt-4">
-      <ul className="grid grid-cols-2 gap-px overflow-hidden rounded-panel border border-line bg-line lg:grid-cols-4">
-        {promises.map(({ icon: Icon, ...p }) => (
-          <li key={p.title} className="flex items-center gap-3 bg-white px-5 py-4">
-            <Icon size={28} aria-hidden="true" className="shrink-0 text-brand" />
-            <div>
-              <p className="font-semibold leading-tight">{p.title}</p>
-              <p className="text-[13px] text-steel">{p.text}</p>
-            </div>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-export function ShopByCategory() {
-  const groups = menu();
-  return (
-    <section className="container-nv mt-12">
-      <SectionHead title="Shop by category" />
-      <div className="space-y-8">
-        {groups.map(({ group, children }) => (
-          <div key={group.slug}>
-            <div className="mb-3 flex items-center justify-between">
-              <h3 className="font-sans text-[17px] font-bold">{group.name}</h3>
-              <Link
-                href={categoryHref(group.slug)}
-                className="text-sm font-semibold text-brand hover:underline"
-              >
-                Shop all
-              </Link>
-            </div>
-            <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-              {children.map((c) => {
-                const Icon = categoryIcon(c.slug);
-                return (
-                  <li key={c.slug}>
-                    <Link
-                      href={categoryHref(c.slug)}
-                      className="card group flex h-full flex-col items-center bg-white p-4 text-center transition duration-fast hover:border-brand hover:shadow-lift"
-                    >
-                      <span className="flex h-16 w-16 items-center justify-center rounded-full bg-brand-soft text-brand transition duration-fast group-hover:bg-brand group-hover:text-white">
-                        <Icon size={30} strokeWidth={1.6} aria-hidden="true" />
-                      </span>
-                      <span className="mt-3 text-[14px] font-semibold leading-snug">{c.name}</span>
-                      <span className="mt-auto pt-2 text-[12px] font-bold uppercase tracking-wide text-brand">
-                        Shop now
-                      </span>
-                    </Link>
-                  </li>
-                );
-              })}
-            </ul>
-          </div>
-        ))}
-      </div>
+    <section className="container-nv mt-16">
+      <Reveal>
+        <SectionHead eyebrow="For trade buyers" title="Built for how you buy" />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {audiences.map(({ icon: Icon, ...a }) => (
+            <Link key={a.title} href={a.href} className="card card-lift group flex flex-col p-6">
+              <Icon size={26} aria-hidden="true" className="text-eyebrow" />
+              <h3 className="mt-4 text-lg tracking-[-0.5px]">{a.title}</h3>
+              <p className="mt-2 text-[15px] leading-relaxed text-steel">{a.text}</p>
+              <span className="mt-auto inline-flex items-center gap-1 pt-4 text-sm font-semibold group-hover:text-eyebrow">
+                {a.cta} <ArrowRight size={14} aria-hidden="true" />
+              </span>
+            </Link>
+          ))}
+        </div>
+      </Reveal>
     </section>
   );
 }
 
 export function PopularProducts() {
   return (
-    <section className="container-nv mt-12">
-      <SectionHead
-        title="Popular products"
-        link={{ href: '/c/circuit-protection', label: 'Shop all products' }}
-      />
-      <div className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-3 lg:grid-cols-5">
-        {popularProducts(10).map((p) => (
-          <ProductCard key={p.id} product={p} />
-        ))}
-      </div>
-    </section>
-  );
-}
-
-export function BrandGrid() {
-  return (
-    <section className="container-nv mt-12">
-      <SectionHead title="Shop by brand" link={{ href: '/brands', label: 'All brands' }} />
-      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-7">
-        {allBrands().map((b) => (
-          <li key={b.slug}>
-            <Link
-              href={`/brands/${b.slug}`}
-              className="card flex min-h-[80px] items-center justify-center bg-white p-4 text-center font-display text-[17px] font-bold tracking-[-0.3px] text-ink/80 transition duration-fast hover:border-brand hover:text-brand"
-            >
-              {b.name}
-            </Link>
-          </li>
-        ))}
-      </ul>
+    <section className="container-nv mt-16">
+      <Reveal>
+        <SectionHead
+          eyebrow="Fast movers"
+          title="Popular this week"
+          link={{ href: '/c/circuit-protection', label: 'Shop all products' }}
+        />
+        <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          {popularProducts(4).map((p) => (
+            <ProductCard key={p.id} product={p} />
+          ))}
+        </div>
+      </Reveal>
     </section>
   );
 }
 
 export function QuickOrderBand() {
   return (
-    <section className="container-nv mt-12">
-      <div className="grid gap-6 rounded-panel bg-brand-soft p-6 md:grid-cols-[1fr_1.2fr] md:p-10">
-        <div>
-          <h2 className="text-[28px] leading-tight tracking-[-0.6px]">
-            Know your part numbers? Paste the list.
-          </h2>
-          <p className="mt-2 text-steel">
-            One line per part: <span className="font-mono text-ink">part, qty</span>. We match each
-            line, show stock and price, and you add the lot to your cart.
-          </p>
-        </div>
-        <form action="/quick-order" className="flex flex-col gap-3">
-          <label htmlFor="home-lines" className="text-sm font-semibold">
-            Part numbers and quantities
-          </label>
-          <textarea
-            id="home-lines"
-            name="lines"
-            rows={4}
-            placeholder={'S201-C16, 20\nLC1D09BD, 4\nSDR-120-24, 2'}
-            className="rounded-ctl border border-line bg-white p-3 font-mono text-[14px] text-ink"
-          />
-          <div className="flex flex-wrap gap-2">
-            <button
-              type="submit"
-              className="inline-flex min-h-tap items-center rounded-ctl bg-brand px-5 font-semibold text-white transition duration-fast hover:bg-brand-dark active:scale-[0.98]"
-            >
-              Check stock & price
-            </button>
-            <Link
-              href="/quick-order#upload"
-              className="inline-flex min-h-tap items-center rounded-ctl border border-brand px-5 font-semibold text-brand hover:bg-white"
-            >
-              Upload a spreadsheet
-            </Link>
+    <section className="container-nv mt-16">
+      <Reveal>
+        <div className="grid gap-8 rounded-panel bg-ink p-8 text-white md:grid-cols-[1fr_1.2fr] md:p-12">
+          <div>
+            <p className="eyebrow !text-signal">Quick order</p>
+            <h2 className="mt-3 text-[32px] leading-tight tracking-[-1px]">
+              Know your part numbers? Paste the list.
+            </h2>
+            <p className="mt-3 text-on-dark">
+              One line per part: <span className="font-mono text-white">part, qty</span>. We match
+              each line, show stock and price, and you add the lot to cart.
+            </p>
           </div>
-        </form>
-      </div>
+          <form action="/quick-order" className="flex flex-col gap-3">
+            <label htmlFor="home-lines" className="text-sm font-semibold">
+              Part numbers and quantities
+            </label>
+            <textarea
+              id="home-lines"
+              name="lines"
+              rows={5}
+              placeholder={'S201-C16, 20\nLC1D09BD, 4\nSDR-120-24, 2'}
+              className="rounded-ctl bg-white p-3 font-mono text-[14px] text-ink"
+            />
+            <div className="flex flex-wrap gap-2">
+              <button
+                type="submit"
+                className="inline-flex min-h-tap items-center rounded-ctl bg-signal px-5 font-semibold text-ink transition duration-fast hover:brightness-110 active:scale-[0.98]"
+              >
+                Check stock & price
+              </button>
+              <LinkButton href="/quick-order#upload" variant="outline-dark">
+                Upload BOM
+              </LinkButton>
+            </div>
+          </form>
+        </div>
+      </Reveal>
+    </section>
+  );
+}
+
+export function BrandGrid() {
+  return (
+    <section className="container-nv mt-16">
+      <Reveal>
+        <SectionHead
+          eyebrow="Genuine stock"
+          title="Shop by brand"
+          link={{ href: '/brands', label: 'All brands' }}
+        />
+        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-5">
+          {allBrands().map((b) => (
+            <li key={b.slug}>
+              <Link
+                href={`/brands/${b.slug}`}
+                className="card card-lift flex min-h-[88px] items-center justify-center p-4 text-center font-display text-lg font-bold tracking-[-0.5px] hover:text-eyebrow"
+              >
+                {b.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </Reveal>
     </section>
   );
 }
 
 export function GuideCards() {
   return (
-    <section className="container-nv mt-12">
-      <SectionHead title="Buying guides" link={{ href: '/guides', label: 'All guides' }} />
-      <div className="grid gap-4 md:grid-cols-3">
-        {guides.map((g) => (
-          <Link
-            key={g.slug}
-            href={`/guides/${g.slug}`}
-            className="card group flex flex-col bg-white p-6 transition duration-fast hover:border-brand"
-          >
-            <p className="text-xs font-semibold uppercase tracking-wide text-steel">
-              {g.readMinutes} min read
-            </p>
-            <h3 className="mt-2 text-lg leading-snug tracking-[-0.3px] group-hover:text-brand">
-              {g.title}
-            </h3>
-            <p className="mt-2 text-[15px] text-steel">{g.summary}</p>
-          </Link>
-        ))}
-      </div>
+    <section className="container-nv mt-16">
+      <Reveal>
+        <SectionHead
+          eyebrow="Selection guides"
+          title="Pick the right part first time"
+          link={{ href: '/guides', label: 'All guides' }}
+        />
+        <div className="grid gap-4 md:grid-cols-3">
+          {guides.map((g) => (
+            <Link
+              key={g.slug}
+              href={`/guides/${g.slug}`}
+              className="card card-lift group flex flex-col p-6"
+            >
+              <p className="eyebrow">{g.readMinutes} min read</p>
+              <h3 className="mt-2 text-xl leading-snug tracking-[-0.5px] group-hover:text-eyebrow">
+                {g.title}
+              </h3>
+              <p className="mt-2 text-[15px] text-steel">{g.summary}</p>
+            </Link>
+          ))}
+        </div>
+      </Reveal>
     </section>
   );
 }
