@@ -13,10 +13,16 @@ import { rangeBrands, rangeProducts } from './range';
 /** Priced sample products first, then the full range (skipping parts already listed). */
 const products: Product[] = (() => {
   const seen = new Set(seedProducts.map((p) => normalisePart(p.mfrPartNo)));
-  const range = rangeProducts().filter(
-    (p) => !p.hasPartNo || !seen.has(normalisePart(p.mfrPartNo)),
+  const all = rangeProducts();
+  const range = all.filter((p) => !p.hasPartNo || !seen.has(normalisePart(p.mfrPartNo)));
+  // Sample products borrow the manufacturer photo of the same part from the range.
+  const photoByPart = new Map(
+    all.filter((p) => p.hasPartNo && p.images.length).map((p) => [normalisePart(p.mfrPartNo), p.images]),
   );
-  return [...seedProducts, ...range];
+  const seeds = seedProducts.map((p) =>
+    p.images.length ? p : { ...p, images: photoByPart.get(normalisePart(p.mfrPartNo)) ?? p.images },
+  );
+  return [...seeds, ...range];
 })();
 
 const bySlug = new Map(products.map((p) => [p.slug, p]));
